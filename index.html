@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#e8f6ff">
+<meta name="theme-color" content="#2f5d9a">
 <title>Tự Lắp Máy Tính – Mua, Lắp Ráp và Dùng Máy Tính</title>
 <meta name="description" content="Game tìm hiểu máy tính: đi cửa hàng xem mỗi bộ phận làm gì, trả tiền mua bộ xử lý, bộ nhớ, ổ cứng, màn hình, bàn phím, chuột; về nhà lắp ráp, cắm dây điện, dây mạng, bật máy, sửa máy hỏng, tập gõ chữ, vẽ tranh, lên mạng an toàn và ra lệnh cho rùa vẽ hình. Chơi bằng bàn tay qua camera hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 <style>
   :root { --a:#ffd54f; --c1:#3949ab; --c2:#1a237e; --bd:#0d1240; --pill:rgba(26,35,126,.85); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#e8f6ff; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#2f5d9a; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -564,7 +564,7 @@ function bgRoom(c, desk) { const key = W + 'x' + H + ':' + DPR + ':' + (desk || 
   if (bgK !== key) { bgK = key; bgC = document.createElement('canvas'); bgC.width = Math.round(W * DPR); bgC.height = Math.round(H * DPR); const g = bgC.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0); bgPaint(g, desk); }
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bgC, 0, 0); c.restore(); }
 function bgPaint(c, desk) {
-  c.fillStyle = '#cfeefc'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255,255,255,0.55)'; const ds = Math.max(24, 36 * U); for (let yy = 0, r = 0; yy < H + ds; yy += ds, r++) for (let xx = (r % 2) * ds / 2; xx < W + ds; xx += ds) { c.beginPath(); c.arc(xx, yy, ds * 0.11, 0, TAU); c.fill(); }
+  c.fillStyle = '#2f5d9a'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255,255,255,0.09)'; const ds = Math.max(24, 36 * U); for (let yy = 0, r = 0; yy < H + ds; yy += ds, r++) for (let xx = (r % 2) * ds / 2; xx < W + ds; xx += ds) { c.beginPath(); c.arc(xx, yy, ds * 0.11, 0, TAU); c.fill(); }
   if (desk) { const dy = desk; c.fillStyle = INK; c.fillRect(0, dy - 3, W, 3); c.fillStyle = '#e0a868'; c.fillRect(0, dy, W, H - dy); c.fillStyle = 'rgba(120,70,20,0.15)'; for (let y = dy + 14; y < H; y += 22) c.fillRect(0, y, W, 2); }
 }
 
@@ -765,10 +765,10 @@ function drawWire(c, t) {
   // ổ điện
   stk(c, S.strip.x, S.strip.y, S.strip.w, S.strip.h, 10, '#eceff1', 4); c.fillStyle = '#e53935'; roundRect(c, S.strip.x + 8, S.strip.y + 10, 20, 20, 5); c.fill(); c.stroke(); c.fillStyle = INK; c.font = fnt(700, 12); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Ổ điện', S.strip.x + 34, S.strip.y + 20);
   // mặt sau thùng máy
-  stk(c, B.x, B.y, B.w, B.h, 12, '#546e7a', 7); c.fillStyle = '#546e7a'; roundRect(c, B.x + 8, B.y + 8, B.w - 16, B.h * 0.2, 8); c.fill(); c.fillStyle = INK; c.font = fnt(800, Math.max(11, B.w * 0.08)); c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText('Mặt sau thùng máy', B.x + B.w / 2, B.y - 4, B.w + 40);
+  stk(c, B.x, B.y, B.w, B.h, 12, '#546e7a', 7); c.fillStyle = '#546e7a'; roundRect(c, B.x + 8, B.y + 8, B.w - 16, B.h * 0.2, 8); c.fill(); c.fillStyle = '#fff'; c.font = fnt(800, Math.max(11, B.w * 0.08)); c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText('Mặt sau thùng máy', B.x + B.w / 2, B.y - 4, B.w + 40);
   for (const p of S.ports) drawPort(c, p, t);
   // thiết bị
-  const used = new Set(S.cables.map(cb => DEVW[cb.d][0])); for (const k in S.devs) { if (k === 'outlet' || !used.has(k)) continue; const [x, y] = S.devs[k], s = S.ds; drawPart(c, k, x, y, s, t); if (k === 'monitor' && S.on) { c.fillStyle = '#fff'; c.font = fnt(800, s * 0.1); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.boot < 1.2 ? '…' : 'Xin chào! 👋', x, y - s * 0.07); } c.fillStyle = INK; c.font = fnt(800, Math.max(13, s * 0.11)); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(PART[k][0], x, y + s * 0.41); }
+  const used = new Set(S.cables.map(cb => DEVW[cb.d][0])); for (const k in S.devs) { if (k === 'outlet' || !used.has(k)) continue; const [x, y] = S.devs[k], s = S.ds; drawPart(c, k, x, y, s, t); if (k === 'monitor' && S.on) { c.fillStyle = '#fff'; c.font = fnt(800, s * 0.1); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.boot < 1.2 ? '…' : 'Xin chào! 👋', x, y - s * 0.07); } c.fillStyle = '#fff'; c.font = fnt(800, Math.max(13, s * 0.11)); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(PART[k][0], x, y + s * 0.41); }
   for (const cb of S.cables) { const dir = cb.port ? 0 : Math.PI; drawPlugHead(c, cb.type, cb.x, cb.y + (cb.port ? 10 : 0), Math.max(9, S.ports[0].r * 0.62), dir === 0 ? 0 : 0); }
   const all = S.cables.every(q => q.port); S.pw.off = !all || S.on; btn(c, S.pw, S.on ? '✅ Máy đã chạy' : '⏻ Bật máy', all ? '#a5d6a7' : CREAM);
 }
@@ -972,7 +972,7 @@ function opIcon(c, op, x, y, r) { c.save(); c.translate(x, y); c.strokeStyle = I
   c.restore(); }
 function drawCode(c, t) {
   bgRoom(c); const G = S.grid, cs = G.s / GN; stk(c, G.x - 14, G.y - 14, G.s + 28, G.s + 28, 14, '#fffdf3', 6);
-  c.fillStyle = INK; c.font = fnt(800, 16); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(`🐢 Bài ${Math.min(S.pi + 1, 3)}/3: ${S.P.n}${S.P.bug ? ' (tìm lệnh sai)' : S.P.rep ? ' (dùng 🔁 lặp lại)' : ''}`, G.x - 14, G.y - 20);
+  c.fillStyle = '#fff'; c.font = fnt(800, 16); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(`🐢 Bài ${Math.min(S.pi + 1, 3)}/3: ${S.P.n}${S.P.bug ? ' (tìm lệnh sai)' : S.P.rep ? ' (dùng 🔁 lặp lại)' : ''}`, G.x - 14, G.y - 20);
   c.strokeStyle = 'rgba(57,73,171,0.18)'; c.lineWidth = 1; for (let k = 0; k <= GN; k++) { c.beginPath(); c.moveTo(G.x + k * cs, G.y); c.lineTo(G.x + k * cs, G.y + G.s); c.moveTo(G.x, G.y + k * cs); c.lineTo(G.x + G.s, G.y + k * cs); c.stroke(); }
   c.fillStyle = 'rgba(57,73,171,0.35)'; for (let i = 0; i <= GN; i++) for (let j = 0; j <= GN; j++) { c.beginPath(); c.arc(G.x + i * cs, G.y + j * cs, 2.5, 0, TAU); c.fill(); }
   c.lineCap = 'round'; c.setLineDash([cs * 0.12, cs * 0.14]); c.strokeStyle = '#9fa8da'; c.lineWidth = Math.max(5, cs * 0.12); for (const k of S.target) { const [a, b] = k.split('-').map(Number); c.beginPath(); c.moveTo(G.x + Math.floor(a / 10) * cs, G.y + (a % 10) * cs); c.lineTo(G.x + Math.floor(b / 10) * cs, G.y + (b % 10) * cs); c.stroke(); } c.setLineDash([]);
@@ -1083,7 +1083,7 @@ function drawFlow(c, t) { bgRoom(c); const T = TASKS[Math.min(S.ti, TASKS.length
   if (S.pkt) { const a = flowNode(S.pkt.a), b = flowNode(S.pkt.b), k = Math.min(1, S.pkt.t / 0.6), m = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; ln(a, m, 14, INK); ln(a, m, 8, '#ffd54f'); }
   for (const n of S.nodes) { const at = T.p.indexOf(n.id), passed = at >= 0 && at < S.step, cur = at === S.step - 1 && !S.pkt, hov = Math.abs(n.x - ptr.x) < n.w / 2 && Math.abs(n.y - ptr.y) < n.h / 2;
     stk(c, n.x - n.w / 2, n.y - n.h / 2 - (hov ? 2 : 0), n.w, n.h, 14, cur ? '#ffd54f' : passed ? '#c8e6c9' : CREAM, 4); drawPart(c, n.id, n.x, n.y - (hov ? 2 : 0), s * 0.92, t);
-    c.fillStyle = INK; c.font = fnt(800, Math.max(11, Math.min(15, s * 0.19))); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(PART[n.id][0], n.x, n.y + n.h / 2 + 8, s * 1.9); }
+    c.fillStyle = '#fff'; c.font = fnt(800, Math.max(11, Math.min(15, s * 0.19))); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(PART[n.id][0], n.x, n.y + n.h / 2 + 8, s * 1.9); }
   const bub = (x, y, r) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); c.font = `${r * 1.15}px "Segoe UI Emoji", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText(T.e, x, y + 2); };
   if (S.pkt) { const a = flowNode(S.pkt.a), b = flowNode(S.pkt.b), k = Math.min(1, S.pkt.t / 0.6); bub(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, s * 0.3); }
   else if (S.step < T.p.length) { const n = flowNode(T.p[S.step - 1]); bub(n.x + n.w / 2, n.y - n.h / 2 + Math.sin(t * 5) * 3, s * 0.26); }
