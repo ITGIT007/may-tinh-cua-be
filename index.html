@@ -509,7 +509,7 @@ const LEVELS = [
   { k: 'shop', name: 'Cửa hàng: đồ bên ngoài', mode: 1, need: ['monitor', 'keyboard', 'mouse', 'case'], shelf: ['monitor', 'printer', 'keyboard', 'speaker', 'mouse', 'case'], tip: '🛒 Chạm vào từng món để xem nó làm gì, rồi mua đúng các món trong giấy. Mua xong tự tính tiền còn lại trong ví!' },
   { k: 'shop', name: 'Cửa hàng: đồ bên trong', mode: 2, need: ['cpu', 'ram', 'ssd', 'main', 'psu'], shelf: ['gpu', 'cpu', 'webcam', 'ram', 'ssd', 'fan', 'main', 'psu'] },
   { k: 'shop', name: 'Cửa hàng: đố vui', mode: 3, need: ['cpu', 'ram', 'ssd', 'monitor', 'keyboard', 'mouse', 'fan', 'router'], shelf: ['speaker', 'cpu', 'headset', 'ram', 'ssd', 'printer', 'monitor', 'keyboard', 'webcam', 'mouse', 'fan', 'router'] },
-  { k: 'budget', name: 'Chọn đồ vừa đủ tiền', tip: '👛 Mỗi món có loại thường và loại xịn. Chọn sao cho tổng tiền không vượt quá tiền trong ví.' },
+  { k: 'budget', name: 'Tự chọn linh kiện', tip: '👛 Mỗi nhóm chọn một món. Món nhiều sao thì tốt hơn nhưng đắt hơn. Làm đúng nhiệm vụ và không tiêu quá tiền trong ví.' },
   { k: 'build', name: 'Lắp ráp: bộ xử lý, bộ nhớ, ổ cứng', parts: ['cpu', 'ram', 'ssd', 'psu'], tip: '🔧 Kéo từng bộ phận vào đúng chỗ trên tấm mạch chính. Chỗ trống có hình giống bộ phận đó.' },
   { k: 'build', name: 'Lắp ráp: thêm quạt và bộ nhớ', parts: ['cpu', 'fan', 'ram', 'ram', 'ssd', 'psu'] },
   { k: 'build', name: 'Lắp ráp từ thùng máy rỗng', parts: ['main', 'cpu', 'fan', 'ram', 'ram', 'ssd', 'gpu', 'psu'], empty: true },
@@ -971,31 +971,69 @@ function drawCode(c, t) {
 }
 
 /* =====================================================================
-   CHỌN ĐỒ VỪA ĐỦ TIỀN
+   CHỌN LINH KIỆN VỪA TÚI TIỀN (theo nhiệm vụ) → lắp ráp → chạy thử
    ===================================================================== */
-const BUD = [['monitor', 40000, 70000, 'màn hình to hơn'], ['keyboard', 10000, 30000, 'phím có đèn sáng'], ['mouse', 10000, 20000, 'không cần dây'], ['speaker', 10000, 30000, 'kêu to hơn']];
-const budSum = () => S.pick.reduce((a, k, i) => a + (k == null ? 0 : BUD[i][1 + k]), 0);
-function initBudget() { S = { wallet: 100000, start: 100000, paid: 0, pick: BUD.map(() => null), opt: [], rows: [] }; }
-function layoutBudget() { const top = Math.max(60 * U, hudBottom(10 * U));
-  if (land) { const rw = Math.min(W * 0.62, 640), rh = Math.min(118, (H - top - 30) / 4 - 10); S.rows = BUD.map((b, i) => ({ x: 16, y: top + 10 + i * (rh + 10), w: rw, h: rh })); S.sum = { x: 16 + rw + 20, y: top + 10, w: W - rw - 52, h: 4 * (rh + 10) - 10 }; }
-  else { const sh = 158, rh = Math.min(112, (H - top - sh - 36) / 4 - 8); S.rows = BUD.map((b, i) => ({ x: 8, y: top + 6 + i * (rh + 8), w: W - 16, h: rh })); S.sum = { x: 8, y: top + 6 + 4 * (rh + 8) + 6, w: W - 16, h: sh }; }
-  S.opt = []; S.rows.forEach((r, i) => { const ps = r.h * 0.9, ox = r.x + ps + 10, ow = (r.x + r.w - ox - 18) / 2; [0, 1].forEach(k => S.opt.push({ i, k, x: ox + k * (ow + 8), y: r.y + 8, w: ow, h: r.h - 18 })); });
-  const Sm = S.sum; S.pay = { x: Sm.x + 12, y: Sm.y + Sm.h - 60, w: Sm.w - 24, h: 48 }; }
+const GRP = [
+  { id: 'cpu', st: '⚡ nhanh', o: [['chậm', 20000], ['vừa', 40000], ['nhanh', 70000]] },
+  { id: 'ram', st: '📝 mở nhiều việc', o: [['ít', 10000], ['vừa', 20000], ['nhiều', 40000]] },
+  { id: 'ssd', st: '🗄️ chứa nhiều', o: [['nhỏ', 10000], ['vừa', 20000], ['lớn', 30000]] },
+  { id: 'gpu', st: '🎨 hình đẹp', o: [['yếu', 20000], ['vừa', 40000], ['mạnh', 80000]] },
+  { id: 'monitor', st: '🖥️ to, rõ', o: [['nhỏ', 30000], ['vừa', 50000], ['to', 80000]] },
+  { id: 'keyboard', n: 'Bàn phím, chuột', st: '⌨️ êm tay', o: [['thường', 10000], ['êm', 20000], ['có đèn', 40000]] }
+];
+const MIS = [
+  { ic: '📚', n: 'Máy để học bài', w: 150000, need: {}, act: '📖', ok: 'Học bài, gõ chữ, xem bài giảng: loại rẻ là đủ dùng rồi!' },
+  { ic: '🎨', n: 'Máy để vẽ tranh', w: 220000, need: { gpu: 2, monitor: 2 }, act: '🖌️', bad: { gpu: 'Tranh hiện ra chậm, màu bị nhoè vì bộ vẽ hình yếu.', monitor: 'Màn hình nhỏ quá, vẽ chi tiết khó nhìn.' }, ok: 'Vẽ tranh đẹp, màn hình rộng rõ ràng!' },
+  { ic: '🎮', n: 'Máy chơi trò chơi', w: 300000, need: { cpu: 3, gpu: 3, ram: 2 }, act: '🏎️', bad: { cpu: 'Trò chơi chạy giật vì bộ xử lý chậm.', gpu: 'Hình trong trò chơi giật, nhoè vì bộ vẽ hình chưa đủ mạnh.', ram: 'Trò chơi hay bị đứng vì bộ nhớ tạm ít.' }, ok: 'Trò chơi chạy mượt như thật!' }
+];
+const gName = g => g.n || PART[g.id][0];
+const budSum = () => S.pick.reduce((a, k, i) => a + (k == null ? 0 : GRP[i].o[k][1]), 0);
+const starTxt = k => '★'.repeat(k + 1) + '☆'.repeat(2 - k);
+function initBudget() { S = { mi: 0, fl: [], opt: [], rows: [], paid: 0, wallet: MIS[0].w }; budMission(); }
+function budMission() { const Mi = MIS[S.mi]; S.ph = 'pick'; S.pick = GRP.map(() => null); S.at = 0; S.res = null; S.start = Mi.w; S.wallet = Mi.w; if (S.rows.length) layoutBudget(); updHud(); }
+function layoutBudget() { const top = Math.max(60 * U, hudBottom(10 * U)); S.top = top;
+  if (land) { const rw = Math.min(W * 0.62, 660), rh = Math.min(92, (H - top - 20) / 6 - 8); S.rows = GRP.map((g, i) => ({ x: 14, y: top + 8 + i * (rh + 8), w: rw, h: rh })); S.sum = { x: 14 + rw + 16, y: top + 8, w: W - rw - 44, h: 6 * (rh + 8) - 8 }; }
+  else { const sh = 236, rh = Math.min(84, (H - top - sh - 30) / 6 - 6); S.rows = GRP.map((g, i) => ({ x: 8, y: top + 4 + i * (rh + 6), w: W - 16, h: rh })); S.sum = { x: 8, y: top + 4 + 6 * (rh + 6) + 6, w: W - 16, h: H - (top + 4 + 6 * (rh + 6) + 6) - 10 }; }
+  S.opt = []; S.rows.forEach((r, i) => { const ps = r.h * 1.15, ox = r.x + ps + 6, ow = (r.x + r.w - ox - 10 - 12) / 3; [0, 1, 2].forEach(k => S.opt.push({ i, k, x: ox + k * (ow + 6), y: r.y + 6, w: ow, h: r.h - 14 })); });
+  const Sm = S.sum; S.pay = { x: Sm.x + 12, y: Sm.y + Sm.h - 58, w: Sm.w - 24, h: 46 }; }
 function budgetTap(x, y) {
-  const o = S.opt.find(o => inR(o, x, y)); if (o) { S.pick[o.i] = o.k; kitSfx.click(); updHud(); return; }
-  if (!inR(S.pay, x, y)) return; if (S.pick.includes(null)) return toast('🛒 Chọn đủ 4 món trước đã nhé!', 2500);
-  const sum = budSum(); if (sum > S.wallet) { miss++; kitMiss(); sfx.wrong(); toast(`😮 Không đủ tiền! Còn thiếu ${money(sum - S.wallet)}. Đổi vài món sang loại thường nhé.`, 4200); updHud(); return; }
-  S.paid = sum; S.wallet -= sum; sfx.coin(); kitGood(); burst(S.pay.x + S.pay.w / 2, S.pay.y); toast(`✅ Mua đủ 4 món! Trả ${money(sum)}, còn dư ${money(S.wallet)}.`, 3600); updHud(); finish(1.4); }
-function drawBudget(c, t) { bgRoom(c);
-  S.rows.forEach((r, i) => { const ps = r.h * 0.9; stk(c, r.x, r.y, r.w, r.h, 14, CREAM); drawPart(c, BUD[i][0], r.x + 8 + ps / 2, r.y + r.h * 0.42, ps * 0.72, t); c.fillStyle = INK; c.font = fnt(800, Math.max(11, Math.min(14, r.h * 0.14))); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(PART[BUD[i][0]][0], r.x + 8 + ps / 2, r.y + r.h - 14, ps); });
-  for (const o of S.opt) { const on = S.pick[o.i] === o.k, b = BUD[o.i], hov = inR(o, ptr.x, ptr.y); stk(c, o.x, o.y - (hov ? 2 : 0), o.w, o.h, 12, on ? '#ffd54f' : o.k ? '#e1f5fe' : '#fff', 4); if (on) { c.lineWidth = 3.5; c.strokeStyle = '#ff7043'; roundRect(c, o.x - 3, o.y - 3, o.w + 6, o.h + 6, 14); c.stroke(); }
-    const fs = Math.max(12, Math.min(o.h * 0.21, 18)), cx = o.x + o.w / 2; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.font = fnt(800, fs); c.fillText((on ? '✅ ' : '') + (o.k ? '⭐ Loại xịn' : 'Loại thường'), cx, o.y + o.h * 0.22, o.w - 10);
-    c.font = fnt(700, fs * 0.82); c.fillStyle = '#455a64'; c.fillText(o.k ? b[3] : 'dùng vẫn tốt', cx, o.y + o.h * 0.5, o.w - 10); c.font = fnt(800, fs); c.fillStyle = '#c62828'; c.fillText(money(b[1 + o.k]), cx, o.y + o.h * 0.79, o.w - 10); }
-  const Sm = S.sum, sum = budSum(), left = S.start - sum, fs = land ? 19 : 15, lh = fs * 1.6; stk(c, Sm.x, Sm.y, Sm.w, Sm.h, 14, '#fffdf3'); c.textAlign = 'left'; c.textBaseline = 'top';
-  const L = [[INK, `👛 Ví có: ${money(S.start)}`], ['#c62828', `🧾 Đã chọn: ${money(sum)}`], left >= 0 ? ['#2e7d32', `🙂 Còn dư: ${money(left)}`] : ['#c62828', `😮 Thiếu: ${money(-left)}`]];
-  L.forEach(([col, tx], k) => { c.fillStyle = col; c.font = fnt(800, fs); c.fillText(tx, Sm.x + 14, Sm.y + 14 + k * lh, Sm.w - 28); });
-  if (land) { c.fillStyle = 'rgba(57,73,171,0.12)'; const by = Sm.y + 14 + 3 * lh + 6; roundRect(c, Sm.x + 12, by, Sm.w - 24, Math.max(0, S.pay.y - by - 14), 10); c.fill(); para(c, '💡 Loại xịn đẹp hơn nhưng đắt hơn. Món nào loại thường đã đủ dùng thì chọn loại thường để còn tiền mua món khác.', Sm.x + 22, by + 10, Sm.w - 44, 15, '#3949ab', 1.3); }
-  S.pay.off = !!won; btn(c, S.pay, '💵 Trả tiền', '#a5d6a7'); }
+  if (S.ph === 'pick') { const o = S.opt.find(o => inR(o, x, y)); if (o) { const old = S.pick[o.i]; S.pick[o.i] = o.k; kitSfx.click(); const d = GRP[o.i].o[o.k][1] - (old == null ? 0 : GRP[o.i].o[old][1]); S.wallet = S.start - budSum(); if (d) S.fl.push({ t: (d > 0 ? '−' : '+') + money(Math.abs(d)), col: d > 0 ? '#c62828' : '#2e7d32', life: 1.3 }); updHud(); return; }
+    if (!inR(S.pay, x, y)) return; if (S.pick.includes(null)) return toast('🛒 Mỗi nhóm chọn một món nhé! Còn thiếu: ' + GRP.filter((g, i) => S.pick[i] == null).map(gName).join(', '), 3500);
+    const sum = budSum(); if (sum > S.start) { miss++; kitMiss(); sfx.wrong(); toast(`😮 Không đủ tiền! Còn thiếu ${money(sum - S.start)}. Đổi vài món sang loại rẻ hơn nhé.`, 4200); updHud(); return; }
+    S.paid = sum; sfx.coin(); kitGood(); S.ph = 'build'; S.at = 0; toast(`💵 Trả ${money(sum)}, ví còn ${money(S.start - sum)}. Mang về lắp ráp nào!`, 3000); return; }
+  if (S.ph === 'test' && inR(S.pay, x, y)) { if (!S.res.ok) { S.ph = 'pick'; S.wallet = S.start - budSum(); updHud(); return; } S.mi++; if (S.mi >= MIS.length) { S.wallet = S.start - S.paid; finish(0.3); } else budMission(); } }
+function budUpdate(dt) { for (const f of S.fl) f.life -= dt; S.fl = S.fl.filter(f => f.life > 0); S.at += dt;
+  if (S.ph === 'build' && S.at > GRP.length * 0.35 + 0.8) { const Mi = MIS[S.mi], fail = Object.keys(Mi.need).filter(id => S.pick[GRP.findIndex(g => g.id === id)] + 1 < Mi.need[id]); S.res = { ok: !fail.length, fail }; S.ph = 'test'; S.at = 0; sfx.boot();
+    if (fail.length) { miss++; kitMiss(); setTimeout(() => sfx.wrong(), 900); } else { kitGood(); setTimeout(() => sfx.good(), 900); if (window.FX) FX.progress(S.mi + 1); } updHud(); } }
+function drawWallet(c, x, y, s, amt) { c.save(); c.translate(x, y); c.lineWidth = 3; c.strokeStyle = INK;
+  [[-0.2, '#5ea94d'], [0.05, '#4a83c4'], [0.28, '#d8708f']].forEach(([dx, col], i) => { c.save(); c.rotate(-0.15 + i * 0.12); c.fillStyle = col; roundRect(c, -s * 0.34 + dx * s, -s * 0.55, s * 0.5, s * 0.34, 4); c.fill(); c.stroke(); c.restore(); });
+  c.fillStyle = INK; roundRect(c, -s * 0.5, -s * 0.3 + 4, s, s * 0.62, 12); c.fill(); c.fillStyle = '#8d5a2b'; roundRect(c, -s * 0.5, -s * 0.3, s, s * 0.62, 12); c.fill(); c.stroke();
+  c.fillStyle = '#a86b35'; roundRect(c, s * 0.12, -s * 0.12, s * 0.42, s * 0.26, 8); c.fill(); c.stroke(); c.fillStyle = '#ffd54f'; c.beginPath(); c.arc(s * 0.4, 0.01 * s, s * 0.05, 0, TAU); c.fill(); c.stroke();
+  c.fillStyle = amt < 0 ? '#c62828' : INK; c.font = fnt(800, Math.max(15, s * 0.16)); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(amt < 0 ? 'Thiếu ' + money(-amt) : money(amt), 0, s * 0.38, s * 2.2); c.restore(); }
+function drawBudget(c, t) { bgRoom(c); const Mi = MIS[Math.min(S.mi, MIS.length - 1)], Sm = S.sum;
+  if (S.ph === 'pick') {
+    S.rows.forEach((r, i) => { const g = GRP[i], ps = r.h * 1.15; stk(c, r.x, r.y, r.w, r.h, 14, CREAM); drawPart(c, g.id, r.x + 6 + ps / 2, r.y + r.h * 0.4, r.h * 0.62, t); const need = Mi.need[g.id]; c.fillStyle = INK; c.font = fnt(800, Math.max(11, Math.min(13, r.h * 0.16))); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(gName(g), r.x + 6 + ps / 2, r.y + r.h - 12, ps + 4); if (need) { c.fillStyle = '#ff7043'; c.font = fnt(800, 11); c.fillText('cần ' + '★'.repeat(need), r.x + 6 + ps / 2, r.y + 9, ps); } });
+    for (const o of S.opt) { const g = GRP[o.i], on = S.pick[o.i] === o.k, hov = inR(o, ptr.x, ptr.y); stk(c, o.x, o.y - (hov ? 2 : 0), o.w, o.h, 10, on ? '#ffd54f' : ['#fff', '#e3f2fd', '#ede7f6'][o.k], 3); if (on) { c.lineWidth = 3; c.strokeStyle = '#ff7043'; roundRect(c, o.x - 2, o.y - 2, o.w + 4, o.h + 4, 12); c.stroke(); }
+      const fs = Math.max(11, Math.min(o.h * 0.24, 16)), cx = o.x + o.w / 2; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#f9a825'; c.font = fnt(800, fs * 1.05); c.fillText(starTxt(o.k), cx, o.y + o.h * 0.22, o.w - 6); c.fillStyle = INK; c.font = fnt(800, fs * 0.92); c.fillText((on ? '✅ ' : '') + g.o[o.k][0], cx, o.y + o.h * 0.5, o.w - 6); c.fillStyle = '#c62828'; c.font = fnt(800, fs * 0.92); c.fillText(money(g.o[o.k][1]), cx, o.y + o.h * 0.78, o.w - 6); }
+    stk(c, Sm.x, Sm.y, Sm.w, Sm.h, 14, '#fffdf3'); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; c.font = fnt(800, land ? 19 : 16); c.fillText(`${Mi.ic} Nhiệm vụ ${S.mi + 1}/3: ${Mi.n}`, Sm.x + 12, Sm.y + 10, Sm.w - 24);
+    const nk = Object.keys(Mi.need); para(c, nk.length ? 'Cần: ' + nk.map(id => `${gName(GRP.find(g => g.id === id))} ${'★'.repeat(Mi.need[id])} trở lên`).join(', ') + '. Các món khác chọn tuỳ ý.' : 'Không cần món xịn. Mỗi nhóm chọn một món, đừng tiêu quá tiền trong ví.', Sm.x + 12, Sm.y + (land ? 38 : 34), Sm.w - 24, land ? 15 : 13, '#5d4037', 1.25);
+    if (land) { const hy = Sm.y + 128; c.fillStyle = 'rgba(57,73,171,0.1)'; roundRect(c, Sm.x + 12, hy, Sm.w - 24, 66, 10); c.fill(); para(c, '⭐ Càng nhiều sao thì càng tốt, nhưng cũng càng đắt. Chỉ mua món xịn khi nhiệm vụ cần.', Sm.x + 22, hy + 9, Sm.w - 44, 14, '#3949ab', 1.3); }
+    const ws = land ? Math.min(Sm.w * 0.42, 120) : 78, wx = land ? Sm.x + Sm.w / 2 : Sm.x + 60, wy = land ? S.pay.y - ws * 0.62 - 34 : S.pay.y - ws * 0.6 - 26; drawWallet(c, wx, wy, ws, S.start - budSum());
+    S.fl.forEach(f => { c.globalAlpha = Math.min(1, f.life); c.fillStyle = f.col; c.font = fnt(800, 18); c.textAlign = 'center'; c.fillText(f.t, wx, wy - ws * 0.5 - (1.3 - f.life) * 40); }); c.globalAlpha = 1;
+    if (!land) { c.fillStyle = INK; c.font = fnt(800, 14); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(`👛 Ví có: ${money(S.start)}`, Sm.x + 130, wy - 14, Sm.w - 140); c.fillText(`🧾 Đã chọn: ${money(budSum())}`, Sm.x + 130, wy + 10, Sm.w - 140); }
+    else { c.fillStyle = INK; c.font = fnt(800, 15); c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(`Ví có ${money(S.start)} · đã chọn ${money(budSum())}`, Sm.x + Sm.w / 2, S.pay.y - 8, Sm.w - 20); }
+    btn(c, S.pay, '💵 Trả tiền và lắp máy', '#a5d6a7'); return; }
+  // lắp ráp + chạy thử
+  const A = { x: 14, y: S.top + 8, w: land ? Sm.x - 30 : W - 28, h: land ? H - S.top - 22 : Sm.y - S.top - 16 }, cs = Math.min(A.w * 0.5, A.h * 0.8), cx = A.x + A.w * (land ? 0.32 : 0.3), cy = A.y + A.h / 2;
+  if (S.ph === 'build') { drawPart(c, 'case', cx, cy, cs, t); GRP.forEach((g, i) => { if (g.id === 'monitor' || g.id === 'keyboard') return; const k = clamp((S.at - i * 0.35) / 0.6, 0, 1), sx = A.x + A.w * 0.85, sy = A.y + 30 + i * (A.h - 60) / 5; if (k < 1) drawPart(c, g.id, sx + (cx - sx) * k, sy + (cy - sy) * k, cs * 0.3 * (1 - k * 0.5), t); });
+    drawPart(c, 'monitor', A.x + A.w * 0.72, cy, cs * 0.75, t); stk(c, Sm.x, Sm.y, Sm.w, Sm.h, 14, '#fffdf3'); c.fillStyle = INK; c.font = fnt(800, land ? 20 : 16); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🔧 Đang lắp ráp các món đã mua…', Sm.x + Sm.w / 2, Sm.y + Sm.h / 2, Sm.w - 20); return; }
+  const R = S.res, mx = A.x + A.w * 0.5, my = cy, ms = Math.min(A.w * 0.8, A.h * 1.1); drawPart(c, 'monitor', mx, my, ms, t); const sw = ms * 0.8, sh = ms * 0.46, sx = mx - sw / 2, sy = my - ms * 0.3;
+  c.save(); c.beginPath(); c.rect(sx, sy, sw, sh); c.clip(); const ph = R.ok ? t * 1.2 : Math.floor(t * 1.5) / 1.5 * 1.2; c.font = `${sh * 0.42}px "Segoe UI Emoji", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(Mi.act, sx + sw * (0.15 + 0.7 * ((Math.sin(ph * 2) + 1) / 2)), sy + sh * 0.55); if (!R.ok) { c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(sx, sy, sw, sh); c.font = `${sh * 0.3}px "Segoe UI Emoji", sans-serif`; c.fillText('🐢', sx + sw * 0.85, sy + sh * 0.25); } c.restore();
+  stk(c, Sm.x, Sm.y, Sm.w, Sm.h, 14, R.ok ? '#e8f5e9' : '#fff3e0'); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; c.font = fnt(800, land ? 20 : 16); c.fillText(R.ok ? '✅ Máy chạy tốt!' : '😟 Máy chạy chưa tốt', Sm.x + 12, Sm.y + 10, Sm.w - 24);
+  let yy = Sm.y + (land ? 42 : 36); const fs = land ? 15 : 13; if (R.ok) yy += para(c, Mi.ok + ` Còn dư ${money(S.start - S.paid)} trong ví.`, Sm.x + 12, yy, Sm.w - 24, fs, '#2e7d32', 1.25) + 6;
+  else for (const id of R.fail) yy += para(c, '❌ ' + Mi.bad[id] + ` Cần loại ${'★'.repeat(Mi.need[id])}.`, Sm.x + 12, yy, Sm.w - 24, fs, '#c62828', 1.25) + 4;
+  yy += 6; const rh = Math.min(26, (S.pay.y - yy - 8) / GRP.length); if (rh >= 16) GRP.forEach((g, i) => { const k = S.pick[i], bad = R.fail.includes(g.id); c.fillStyle = bad ? '#c62828' : '#37474f'; c.font = fnt(800, Math.min(15, rh * 0.62)); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(gName(g), Sm.x + 14, yy + rh * (i + 0.5), Sm.w * 0.5); c.fillStyle = bad ? '#c62828' : '#f9a825'; c.fillText(starTxt(k) + (bad ? ' ❌' : ''), Sm.x + Sm.w * 0.55, yy + rh * (i + 0.5)); });
+  S.pay.off = false; btn(c, S.pay, R.ok ? (S.mi + 1 < MIS.length ? '▶ Nhiệm vụ tiếp theo' : '🏁 Xong') : '🔁 Chọn lại linh kiện', R.ok ? '#a5d6a7' : '#ffcc80'); }
 
 /* =====================================================================
    NHÌN VÀO BÊN TRONG MÁY
@@ -1088,7 +1126,7 @@ function loadLevel(i) {
   LV = i; lv = LEVELS[i]; miss = 0; won = false; wait = 0; drag = null; parts = []; startT = performance.now(); banner = { text: `Màn ${i + 1}: ${lv.name}`, t: 0 }; KIND[lv.k][0](); layout(); updHud();
   if (lv.tip) toast(lv.tip, 6000);
 }
-function progressText() { const k = lv.k; if (k === 'shop') return `${S.got.size}/${S.need.length}`; if (k === 'build') return `${S.tray.filter(q => q.put).length}/${S.tray.length}`; if (k === 'wire') return `${S.cables.filter(q => q.port).length}/${S.cables.length}`; if (k === 'fix') return `${Math.min(S.qi, 5)}/5`; if (k === 'type') return `${S.wi}/${S.list.length}`; if (k === 'paint') return `${S.ti}/5`; if (k === 'budget') return `${S.pick.filter(v => v != null).length}/4`; if (k === 'flow') return `${S.ti}/${TASKS.length}`; if (k === 'file') return `${S.files.filter(f => f.in).length + S.qi}/9`; if (k === 'net') return `${S.page === 3 ? 3 : S.page === 2 ? 2 : S.st >= 2 ? 1 : 0}/3`; return `${S.pi}/3`; }
+function progressText() { const k = lv.k; if (k === 'shop') return `${S.got.size}/${S.need.length}`; if (k === 'build') return `${S.tray.filter(q => q.put).length}/${S.tray.length}`; if (k === 'wire') return `${S.cables.filter(q => q.port).length}/${S.cables.length}`; if (k === 'fix') return `${Math.min(S.qi, 5)}/5`; if (k === 'type') return `${S.wi}/${S.list.length}`; if (k === 'paint') return `${S.ti}/5`; if (k === 'budget') return `nhiệm vụ ${Math.min(S.mi + 1, 3)}/3`; if (k === 'flow') return `${S.ti}/${TASKS.length}`; if (k === 'file') return `${S.files.filter(f => f.in).length + S.qi}/9`; if (k === 'net') return `${S.page === 3 ? 3 : S.page === 2 ? 2 : S.st >= 2 ? 1 : 0}/3`; return `${S.pi}/3`; }
 function updHud() { if (!lv) return; if (lv.k === 'room') return setHud(`<div class="pill">🏠 Phòng máy của tôi</div><div class="pill">🎁 <b>${giftCount()}/${GIFT.length}</b></div>`); setHud(`<div class="pill">💻 Màn <b>${LV + 1}</b></div><div class="pill">${ZONE(LV)} <b>${progressText()}</b></div><div class="pill">❌ <b>${miss}</b></div>${(lv.k === 'shop' || lv.k === 'budget') && S.wallet != null ? `<div class="pill">👛 <b>${money(S.wallet)}</b></div>` : ''}`); }
 function finish(delay) { if (won) return; won = true; setTimeout(winCard, (delay || 0.5) * 1000); }
 function winCard() {
@@ -1145,7 +1183,7 @@ const GAME = {
     if (!lv) return false; const k = lv.k;
     if (k === 'room') return '🎁 Thắng thêm màn để có thêm quà trang trí phòng.';
     if (k === 'shop' && S.quiz) { const Q = S.quiz, b = S.qb && S.qb[Q.opts.indexOf(Q.have - Q.pay)]; return b ? [{ from: () => [b.x + b.w / 2, b.y + b.h / 2], kind: 'tap', text: `💡 ${money(Q.have)} bớt ${money(Q.pay)}` }] : false; }
-    if (k === 'budget') return budSum() > S.wallet ? '💡 Đang thiếu tiền. Đổi màn hình sang loại thường là đủ tiền ngay.' : '💡 Chọn đủ 4 món sao cho “Còn dư” không bị âm, rồi bấm Trả tiền.';
+    if (k === 'budget') { const Mi = MIS[S.mi] || MIS[0], nk = Object.keys(Mi.need); return budSum() > S.start ? '💡 Đang thiếu tiền. Đổi bàn phím, màn hình hoặc ổ cứng sang loại rẻ hơn.' : nk.length ? '💡 Nhiệm vụ này cần: ' + nk.map(id => gName(GRP.find(g => g.id === id)) + ' ' + '★'.repeat(Mi.need[id])).join(', ') + '. Các món khác chọn loại rẻ để đủ tiền.' : '💡 Máy học bài không cần món đắt. Chọn loại 1 sao là vừa đủ.'; }
     if (k === 'flow') { const T = TASKS[S.ti]; if (!T || S.step >= T.p.length) return false; const n = flowNode(T.p[S.step]); return [{ from: () => [n.x, n.y], kind: 'tap', text: `💡 ${WHY[n.id]}` }]; }
     if (k === 'file') { if (!allFiled()) { const f = S.files.find(q => !q.in), F = S.folders[f.f]; return [{ from: () => [f.x, f.y], to: () => [F.x + F.w / 2, F.y + F.h / 2], kind: 'drag', text: `💡 “${f.n}” cất vào thư mục ${FOLD[f.f][1]}` }]; } const q = S.qs[S.qi]; if (!q) return false; const F = S.folders[q[2]]; return [{ from: () => [F.x + F.w / 2, F.y + F.h / 2], kind: 'tap', text: `💡 ${q[1]} ở thư mục ${FOLD[q[2]][1]}` }]; }
     if (k === 'shop') { const id = S.need.find(n => !S.got.has(n)); if (!id) return false; const cd = S.cards.find(c => c.id === id); S.sel = null; return [{ from: () => [cd.x + cd.w / 2, cd.y + cd.h / 2], kind: 'tap', text: `💡 “${riddle(id)}” – xem thử món này!` }]; }
@@ -1172,6 +1210,7 @@ const GAME = {
     for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; p.life -= dt; } parts = parts.filter(p => p.life > 0);
     if (lv.k === 'type' && S.flash) { S.flash.t -= dt; if (S.flash.t <= 0) S.flash = null; }
     if (lv.k === 'wire' && S.on) S.boot += dt;
+    if (lv.k === 'budget') budUpdate(dt);
     if (lv.k === 'flow') flowUpdate(dt); if (lv.k === 'type' && lv.race && S.go && !won && S.rv < S.tot) { S.rv = Math.min(S.tot, S.rv + dt / 1.8); if (S.rv >= S.tot && S.wi < S.list.length) toast('🐌 Ốc sên về đích rồi! Bạn cứ gõ tiếp cho xong nhé.', 3000); } if (lv.k === 'code' && S.run) { S.run.t += dt; if (S.run.t > 0.38) { S.run.t = 0; codeStep(); } }
     if (wait) { wait -= dt; if (wait <= 0) { wait = 0; if (lv.k === 'fix') fixNext(); else if (lv.k === 'code') { codeTarget(); } else if (lv.k === 'flow') flowNext(); } }
   },
