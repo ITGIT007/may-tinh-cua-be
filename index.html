@@ -510,6 +510,7 @@ const LEVELS = [
   { k: 'shop', name: 'Cửa hàng: đồ bên trong', mode: 2, need: ['cpu', 'ram', 'ssd', 'main', 'psu'], shelf: ['gpu', 'cpu', 'webcam', 'ram', 'ssd', 'fan', 'main', 'psu'] },
   { k: 'shop', name: 'Cửa hàng: đố vui', mode: 3, need: ['cpu', 'ram', 'ssd', 'monitor', 'keyboard', 'mouse', 'fan', 'router'], shelf: ['speaker', 'cpu', 'headset', 'ram', 'ssd', 'printer', 'monitor', 'keyboard', 'webcam', 'mouse', 'fan', 'router'] },
   { k: 'budget', name: 'Tự chọn linh kiện', tip: '👛 Mỗi nhóm chọn một món. Món nhiều sao thì tốt hơn nhưng đắt hơn. Làm đúng nhiệm vụ và không tiêu quá tiền trong ví.' },
+  { k: 'budget', name: 'Tự chọn linh kiện: nhiệm vụ khó', set: 1 },
   { k: 'build', name: 'Lắp ráp: bộ xử lý, bộ nhớ, ổ cứng', parts: ['cpu', 'ram', 'ssd', 'psu'], tip: '🔧 Kéo từng bộ phận vào đúng chỗ trên tấm mạch chính. Chỗ trống có hình giống bộ phận đó.' },
   { k: 'build', name: 'Lắp ráp: thêm quạt và bộ nhớ', parts: ['cpu', 'fan', 'ram', 'ram', 'ssd', 'psu'] },
   { k: 'build', name: 'Lắp ráp từ thùng máy rỗng', parts: ['main', 'cpu', 'fan', 'ram', 'ram', 'ssd', 'gpu', 'psu'], empty: true },
@@ -529,13 +530,14 @@ const LEVELS = [
   { k: 'code', name: 'Lập trình: vẽ chữ cái', set: 2, tip: '🔤 Rùa vẽ chữ cái! Chữ T cần đi ngược lại một đoạn: quay phải hai lần là quay đầu.' },
   { k: 'code', name: 'Lập trình: tìm lệnh sai', set: 3, tip: '🐞 Các lệnh có một chỗ sai. Bấm ▶ Chạy xem rùa đi sai ở đâu, rồi chạm vào lệnh đó để đổi.' }
 ];
-const GIFT = [['🪴', 'Cây xanh'], ['💡', 'Đèn bàn'], ['🖼️', 'Bức tranh'], ['👛', 'Ví tiền'], ['🧸', 'Gấu bông'], ['🕰️', 'Đồng hồ'], ['📚', 'Chồng sách'], ['🌍', 'Quả địa cầu'], ['🐠', 'Bể cá'], ['🔭', 'Kính thiên văn'], ['🏆', 'Cúp vàng'], ['🚀', 'Tên lửa đồ chơi'], ['🎸', 'Đàn ghi ta'], ['🐱', 'Mèo con'], ['⚽', 'Quả bóng'], ['🗺️', 'Bản đồ'], ['🪁', 'Con diều'], ['🤖', 'Rô bốt'], ['🌵', 'Cây xương rồng'], ['🎈', 'Bóng bay'], ['⭐', 'Ngôi sao'], ['🌈', 'Cầu vồng']];
-const GPOS = [[0.06, 0.84, 1.5], [0.25, 0.53, 1], [0.13, 0.26, 1.4], [0.33, 0.55, 0.8], [0.12, 0.9, 1.2], [0.47, 0.1, 1], [0.7, 0.54, 1], [0.8, 0.53, 1.1], [0.94, 0.84, 1.3], [0.42, 0.86, 1.2], [0.8, 0.29, 0.9], [0.89, 0.29, 0.9], [0.84, 0.86, 1.3], [0.55, 0.9, 1], [0.66, 0.93, 0.8], [0.3, 0.26, 1.3], [0.05, 0.1, 1], [0.74, 0.85, 1.1], [0.17, 0.53, 0.8], [0.95, 0.12, 1], [0.66, 0.08, 0.8], [0.29, 0.07, 1]];
+const GIFT = [['🪴', 'Cây xanh'], ['💡', 'Đèn bàn'], ['🖼️', 'Bức tranh'], ['👛', 'Ví tiền'], ['🧸', 'Gấu bông'], ['🕰️', 'Đồng hồ'], ['📚', 'Chồng sách'], ['🌍', 'Quả địa cầu'], ['🐠', 'Bể cá'], ['🔭', 'Kính thiên văn'], ['🏆', 'Cúp vàng'], ['🚀', 'Tên lửa đồ chơi'], ['🎸', 'Đàn ghi ta'], ['🐱', 'Mèo con'], ['⚽', 'Quả bóng'], ['🗺️', 'Bản đồ'], ['🪁', 'Con diều'], ['🤖', 'Rô bốt'], ['🌵', 'Cây xương rồng'], ['🎈', 'Bóng bay'], ['⭐', 'Ngôi sao'], ['🌈', 'Cầu vồng'], ['🎧', 'Tai nghe']];
+const GPOS = [[0.06, 0.84, 1.5], [0.25, 0.53, 1], [0.13, 0.26, 1.4], [0.33, 0.55, 0.8], [0.12, 0.9, 1.2], [0.47, 0.1, 1], [0.7, 0.54, 1], [0.8, 0.53, 1.1], [0.94, 0.84, 1.3], [0.42, 0.86, 1.2], [0.8, 0.29, 0.9], [0.89, 0.29, 0.9], [0.84, 0.86, 1.3], [0.55, 0.9, 1], [0.66, 0.93, 0.8], [0.3, 0.26, 1.3], [0.05, 0.1, 1], [0.74, 0.85, 1.1], [0.17, 0.53, 0.8], [0.95, 0.12, 1], [0.66, 0.08, 0.8], [0.29, 0.07, 1], [0.58, 0.3, 0.9]];
 const ZONE = i => LEVELS[i].z || ({ budget: '👛 Tiêu tiền', flow: '🔍 Bên trong', file: '📁 Thư mục', shop: '🛒 Cửa hàng', build: '🔧 Lắp ráp', wire: '🔌 Cắm dây', fix: '🩺 Sửa lỗi', type: '⌨️ Tập gõ', paint: '🎨 Vẽ tranh', net: '🌐 Lên mạng', code: '🐢 Lập trình' })[LEVELS[i].k];
 let LV = 0, lv = null, miss = 0, won = false, startT = 0, banner = null, parts = [], land = true, drag = null, downAt = null, wait = 0;
 let S = {}; // trạng thái của màn đang chơi
 const prog = loadLS('mtcb_prog', { stars: {}, best: {} });
 if (!prog.v) { const M = [0, 1, 2, 4, 5, 6, 7, 8, 10, 12, 13, 15, 17, 18, 19]; for (const key of ['stars', 'best']) { const o = {}; for (const k in prog[key]) if (M[+k] != null) o[M[+k]] = prog[key][k]; prog[key] = o; } prog.v = 2; saveLS('mtcb_prog', prog); }
+if (prog.v === 2) { for (const key of ['stars', 'best']) { const o = {}; for (const k in prog[key]) o[+k >= 4 ? +k + 1 : k] = prog[key][k]; prog[key] = o; } prog.v = 3; saveLS('mtcb_prog', prog); }
 const unlocked = i => kitUnlocked(prog.stars, i);
 const inR = (r, x, y) => r && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
 const fnt = (w, px) => `${w} ${px}px "Baloo 2", "Segoe UI", sans-serif`;
@@ -981,15 +983,21 @@ const GRP = [
   { id: 'monitor', st: '🖥️ to, rõ', o: [['nhỏ', 30000], ['vừa', 50000], ['to', 80000]] },
   { id: 'keyboard', n: 'Bàn phím, chuột', st: '⌨️ êm tay', o: [['thường', 10000], ['êm', 20000], ['có đèn', 40000]] }
 ];
-const MIS = [
-  { ic: '📚', n: 'Máy để học bài', w: 150000, need: {}, act: '📖', ok: 'Học bài, gõ chữ, xem bài giảng: loại rẻ là đủ dùng rồi!' },
-  { ic: '🎨', n: 'Máy để vẽ tranh', w: 220000, need: { gpu: 2, monitor: 2 }, act: '🖌️', bad: { gpu: 'Tranh hiện ra chậm, màu bị nhoè vì bộ vẽ hình yếu.', monitor: 'Màn hình nhỏ quá, vẽ chi tiết khó nhìn.' }, ok: 'Vẽ tranh đẹp, màn hình rộng rõ ràng!' },
-  { ic: '🎮', n: 'Máy chơi trò chơi', w: 300000, need: { cpu: 3, gpu: 3, ram: 2 }, act: '🏎️', bad: { cpu: 'Trò chơi chạy giật vì bộ xử lý chậm.', gpu: 'Hình trong trò chơi giật, nhoè vì bộ vẽ hình chưa đủ mạnh.', ram: 'Trò chơi hay bị đứng vì bộ nhớ tạm ít.' }, ok: 'Trò chơi chạy mượt như thật!' }
-];
+const MIS_ALL = [[
+  { ic: '📚', n: 'Máy để học bài', w: 120000, need: {}, act: '📖', ok: 'Học bài, gõ chữ, xem bài giảng: loại rẻ là đủ dùng rồi!' },
+  { ic: '👵', n: 'Máy cho ông bà', w: 180000, need: { monitor: 3, keyboard: 2 }, act: '📞', bad: { monitor: 'Màn hình nhỏ, chữ bé quá, ông bà nhìn không rõ.', keyboard: 'Bàn phím cứng, ông bà bấm mỏi tay.' }, ok: 'Màn hình to, chữ rõ, ông bà gọi điện nhìn thấy cả nhà!' },
+  { ic: '🎨', n: 'Máy để vẽ tranh', w: 160000, need: { gpu: 2, monitor: 2 }, act: '🖌️', bad: { gpu: 'Tranh hiện ra chậm, màu bị nhoè vì bộ vẽ hình yếu.', monitor: 'Màn hình nhỏ quá, vẽ chi tiết khó nhìn.' }, ok: 'Vẽ tranh đẹp, màn hình rộng rõ ràng!' }
+], [
+  { ic: '📸', n: 'Máy cất ảnh cả nhà', w: 160000, need: { ssd: 3, monitor: 2 }, act: '🖼️', bad: { ssd: 'Ổ cứng nhỏ, cất được ít ảnh thì đầy mất rồi.', monitor: 'Màn hình nhỏ quá, xem ảnh không rõ.' }, ok: 'Cất được rất nhiều ảnh, xem ảnh rõ đẹp!' },
+  { ic: '🎬', n: 'Máy xem phim hoạt hình', w: 200000, need: { monitor: 3, gpu: 2 }, act: '🦁', bad: { monitor: 'Màn hình nhỏ, xem phim không thích.', gpu: 'Phim bị giật vì bộ vẽ hình yếu.' }, ok: 'Phim chạy mượt trên màn hình thật to!' },
+  { ic: '🧑‍💻', n: 'Máy làm nhiều việc một lúc', w: 180000, need: { cpu: 2, ram: 3 }, act: '📝', bad: { cpu: 'Mở nhiều việc thì máy chậm vì bộ xử lý chậm.', ram: 'Mở nhiều việc thì máy đứng vì bộ nhớ tạm ít.' }, ok: 'Vừa nghe nhạc, vừa học bài, vừa vẽ mà máy vẫn nhanh!' },
+  { ic: '🎮', n: 'Máy chơi trò chơi', w: 240000, need: { cpu: 3, gpu: 3, ram: 2 }, act: '🏎️', bad: { cpu: 'Trò chơi chạy giật vì bộ xử lý chậm.', gpu: 'Hình trong trò chơi giật, nhoè vì bộ vẽ hình chưa đủ mạnh.', ram: 'Trò chơi hay bị đứng vì bộ nhớ tạm ít.' }, ok: 'Trò chơi chạy mượt như thật!' }
+]];
+let MIS = MIS_ALL[0];
 const gName = g => g.n || PART[g.id][0];
 const budSum = () => S.pick.reduce((a, k, i) => a + (k == null ? 0 : GRP[i].o[k][1]), 0);
 const starTxt = k => '★'.repeat(k + 1) + '☆'.repeat(2 - k);
-function initBudget() { S = { mi: 0, fl: [], opt: [], rows: [], paid: 0, wallet: MIS[0].w }; budMission(); }
+function initBudget() { MIS = MIS_ALL[lv.set || 0]; S = { mi: 0, fl: [], opt: [], rows: [], paid: 0, wallet: MIS[0].w }; budMission(); }
 function budMission() { const Mi = MIS[S.mi]; S.ph = 'pick'; S.pick = GRP.map(() => null); S.at = 0; S.res = null; S.start = Mi.w; S.wallet = Mi.w; if (S.rows.length) layoutBudget(); updHud(); }
 function layoutBudget() { const top = Math.max(60 * U, hudBottom(10 * U)); S.top = top;
   if (land) { const rw = Math.min(W * 0.62, 660), rh = Math.min(92, (H - top - 20) / 6 - 8); S.rows = GRP.map((g, i) => ({ x: 14, y: top + 8 + i * (rh + 8), w: rw, h: rh })); S.sum = { x: 14 + rw + 16, y: top + 8, w: W - rw - 44, h: 6 * (rh + 8) - 8 }; }
@@ -1015,7 +1023,7 @@ function drawBudget(c, t) { bgRoom(c); const Mi = MIS[Math.min(S.mi, MIS.length 
     S.rows.forEach((r, i) => { const g = GRP[i], ps = r.h * 1.15; stk(c, r.x, r.y, r.w, r.h, 14, CREAM); drawPart(c, g.id, r.x + 6 + ps / 2, r.y + r.h * 0.4, r.h * 0.62, t); const need = Mi.need[g.id]; c.fillStyle = INK; c.font = fnt(800, Math.max(11, Math.min(13, r.h * 0.16))); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(gName(g), r.x + 6 + ps / 2, r.y + r.h - 12, ps + 4); if (need) { c.fillStyle = '#ff7043'; c.font = fnt(800, 11); c.fillText('cần ' + '★'.repeat(need), r.x + 6 + ps / 2, r.y + 9, ps); } });
     for (const o of S.opt) { const g = GRP[o.i], on = S.pick[o.i] === o.k, hov = inR(o, ptr.x, ptr.y); stk(c, o.x, o.y - (hov ? 2 : 0), o.w, o.h, 10, on ? '#ffd54f' : ['#fff', '#e3f2fd', '#ede7f6'][o.k], 3); if (on) { c.lineWidth = 3; c.strokeStyle = '#ff7043'; roundRect(c, o.x - 2, o.y - 2, o.w + 4, o.h + 4, 12); c.stroke(); }
       const fs = Math.max(11, Math.min(o.h * 0.24, 16)), cx = o.x + o.w / 2; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#f9a825'; c.font = fnt(800, fs * 1.05); c.fillText(starTxt(o.k), cx, o.y + o.h * 0.22, o.w - 6); c.fillStyle = INK; c.font = fnt(800, fs * 0.92); c.fillText((on ? '✅ ' : '') + g.o[o.k][0], cx, o.y + o.h * 0.5, o.w - 6); c.fillStyle = '#c62828'; c.font = fnt(800, fs * 0.92); c.fillText(money(g.o[o.k][1]), cx, o.y + o.h * 0.78, o.w - 6); }
-    stk(c, Sm.x, Sm.y, Sm.w, Sm.h, 14, '#fffdf3'); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; c.font = fnt(800, land ? 19 : 16); c.fillText(`${Mi.ic} Nhiệm vụ ${S.mi + 1}/3: ${Mi.n}`, Sm.x + 12, Sm.y + 10, Sm.w - 24);
+    stk(c, Sm.x, Sm.y, Sm.w, Sm.h, 14, '#fffdf3'); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; c.font = fnt(800, land ? 19 : 16); c.fillText(`${Mi.ic} Nhiệm vụ ${S.mi + 1}/${MIS.length}: ${Mi.n}`, Sm.x + 12, Sm.y + 10, Sm.w - 24);
     const nk = Object.keys(Mi.need); para(c, nk.length ? 'Cần: ' + nk.map(id => `${gName(GRP.find(g => g.id === id))} ${'★'.repeat(Mi.need[id])} trở lên`).join(', ') + '. Các món khác chọn tuỳ ý.' : 'Không cần món xịn. Mỗi nhóm chọn một món, đừng tiêu quá tiền trong ví.', Sm.x + 12, Sm.y + (land ? 38 : 34), Sm.w - 24, land ? 15 : 13, '#5d4037', 1.25);
     if (land) { const hy = Sm.y + 128; c.fillStyle = 'rgba(57,73,171,0.1)'; roundRect(c, Sm.x + 12, hy, Sm.w - 24, 66, 10); c.fill(); para(c, '⭐ Càng nhiều sao thì càng tốt, nhưng cũng càng đắt. Chỉ mua món xịn khi nhiệm vụ cần.', Sm.x + 22, hy + 9, Sm.w - 44, 14, '#3949ab', 1.3); }
     const ws = land ? Math.min(Sm.w * 0.42, 120) : 78, wx = land ? Sm.x + Sm.w / 2 : Sm.x + 60, wy = land ? S.pay.y - ws * 0.62 - 34 : S.pay.y - ws * 0.6 - 26; drawWallet(c, wx, wy, ws, S.start - budSum());
@@ -1126,7 +1134,7 @@ function loadLevel(i) {
   LV = i; lv = LEVELS[i]; miss = 0; won = false; wait = 0; drag = null; parts = []; startT = performance.now(); banner = { text: `Màn ${i + 1}: ${lv.name}`, t: 0 }; KIND[lv.k][0](); layout(); updHud();
   if (lv.tip) toast(lv.tip, 6000);
 }
-function progressText() { const k = lv.k; if (k === 'shop') return `${S.got.size}/${S.need.length}`; if (k === 'build') return `${S.tray.filter(q => q.put).length}/${S.tray.length}`; if (k === 'wire') return `${S.cables.filter(q => q.port).length}/${S.cables.length}`; if (k === 'fix') return `${Math.min(S.qi, 5)}/5`; if (k === 'type') return `${S.wi}/${S.list.length}`; if (k === 'paint') return `${S.ti}/5`; if (k === 'budget') return `nhiệm vụ ${Math.min(S.mi + 1, 3)}/3`; if (k === 'flow') return `${S.ti}/${TASKS.length}`; if (k === 'file') return `${S.files.filter(f => f.in).length + S.qi}/9`; if (k === 'net') return `${S.page === 3 ? 3 : S.page === 2 ? 2 : S.st >= 2 ? 1 : 0}/3`; return `${S.pi}/3`; }
+function progressText() { const k = lv.k; if (k === 'shop') return `${S.got.size}/${S.need.length}`; if (k === 'build') return `${S.tray.filter(q => q.put).length}/${S.tray.length}`; if (k === 'wire') return `${S.cables.filter(q => q.port).length}/${S.cables.length}`; if (k === 'fix') return `${Math.min(S.qi, 5)}/5`; if (k === 'type') return `${S.wi}/${S.list.length}`; if (k === 'paint') return `${S.ti}/5`; if (k === 'budget') return `nhiệm vụ ${Math.min(S.mi + 1, MIS.length)}/${MIS.length}`; if (k === 'flow') return `${S.ti}/${TASKS.length}`; if (k === 'file') return `${S.files.filter(f => f.in).length + S.qi}/9`; if (k === 'net') return `${S.page === 3 ? 3 : S.page === 2 ? 2 : S.st >= 2 ? 1 : 0}/3`; return `${S.pi}/3`; }
 function updHud() { if (!lv) return; if (lv.k === 'room') return setHud(`<div class="pill">🏠 Phòng máy của tôi</div><div class="pill">🎁 <b>${giftCount()}/${GIFT.length}</b></div>`); setHud(`<div class="pill">💻 Màn <b>${LV + 1}</b></div><div class="pill">${ZONE(LV)} <b>${progressText()}</b></div><div class="pill">❌ <b>${miss}</b></div>${(lv.k === 'shop' || lv.k === 'budget') && S.wallet != null ? `<div class="pill">👛 <b>${money(S.wallet)}</b></div>` : ''}`); }
 function finish(delay) { if (won) return; won = true; setTimeout(winCard, (delay || 0.5) * 1000); }
 function winCard() {
@@ -1199,7 +1207,7 @@ const GAME = {
   menu() { let c0 = 0; while (c0 < LEVELS.length - 1 && prog.stars[c0]) c0++; GAME.sel = c0;
     showCard(`<h1>💻 TỰ LẮP MÁY TÍNH</h1><p class="sub">Đi cửa hàng mua bộ phận, về lắp ráp, cắm dây, bật máy rồi dùng thử</p>
       <div class="lv">${LEVELS.map((L, i) => `<div class="${unlocked(i) ? '' : 'lock'} ${i === c0 ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${L.name}">${unlocked(i) ? i + 1 : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>
-      <ul class="how"><li>🛒 Màn 1–4: đi cửa hàng, mua đúng món, tự tính tiền còn lại trong ví, chọn đồ vừa đủ tiền.</li><li>🔧 Màn 5–7: lắp ráp. 🔌 Màn 8–9: cắm dây rồi bật máy. 🔍 Màn 10: xem tin tức chạy bên trong máy.</li><li>🩺 Màn 11–12: sửa máy hỏng, đoán thiếu bộ phận. ⌨️ Màn 13–15: tập gõ, đua với ốc sên. 🎨 Màn 16: vẽ tranh. 📁 Màn 17: cất đồ vào thư mục. 🌐 Màn 18: lên mạng an toàn. 🐢 Màn 19–22: ra lệnh cho rùa, vẽ chữ, tìm lệnh sai.</li><li>🎁 Thắng mỗi màn được một món quà trang trí phòng máy của bạn.</li></ul><div class="row"><button class="btn ghost" data-act="room">🏠 Phòng máy của tôi (${giftCount()}/${GIFT.length} quà)</button></div>${menuButtons()}`); },
+      <ul class="how"><li>🛒 Màn 1–3: đi cửa hàng, mua đúng món, tự tính tiền còn lại trong ví. 👛 Màn 4–5: tự chọn linh kiện vừa đủ tiền trong ví cho từng nhiệm vụ.</li><li>🔧 Màn 6–8: lắp ráp. 🔌 Màn 9–10: cắm dây rồi bật máy. 🔍 Màn 11: xem tin tức chạy bên trong máy.</li><li>🩺 Màn 12–13: sửa máy hỏng, đoán thiếu bộ phận. ⌨️ Màn 14–16: tập gõ, đua với ốc sên. 🎨 Màn 17: vẽ tranh. 📁 Màn 18: cất đồ vào thư mục. 🌐 Màn 19: lên mạng an toàn. 🐢 Màn 20–23: ra lệnh cho rùa, vẽ chữ, tìm lệnh sai.</li><li>🎁 Thắng mỗi màn được một món quà trang trí phòng máy của bạn.</li></ul><div class="row"><button class="btn ghost" data-act="room">🏠 Phòng máy của tôi (${giftCount()}/${GIFT.length} quà)</button></div>${menuButtons()}`); },
   action(act, el) { if (act === 'room') return openRoom(); if (act === 'replay' && LV < 0) return showMenu(); if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
     if (act === 'next') { app = 'play'; hideCard(); return loadLevel(LV + 1); } if (act === 'replay') { app = 'play'; hideCard(); return loadLevel(LV); } },
   pauseExtra() { return '<button class="btn ghost" data-act="replay">↺ Chơi lại màn</button>'; },
