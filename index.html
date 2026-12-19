@@ -987,7 +987,7 @@ const GAME = {
   menu() { let c0 = 0; while (c0 < LEVELS.length - 1 && prog.stars[c0]) c0++; GAME.sel = c0;
     showCard(`<h1>💻 MÁY TÍNH CỦA BÉ</h1><p class="sub">Đi cửa hàng mua bộ phận, về lắp ráp, cắm dây, bật máy rồi dùng thử</p>
       <div class="lv">${LEVELS.map((L, i) => `<div class="${unlocked(i) ? '' : 'lock'} ${i === c0 ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${L.name}">${unlocked(i) ? i + 1 : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>
-      <ul class="how"><li>🛒 Màn 1–3: đi cửa hàng, đọc công dụng từng bộ phận rồi mua đúng.</li><li>🔧 Màn 4–6: lắp CPU, RAM, ổ cứng… vào bo mạch chủ. 🔌 Màn 7–8: cắm dây điện, dây màn hình, dây mạng.</li><li>🩺 Màn 9: sửa lỗi máy. ⌨️ Màn 10–11: tập gõ. 🎨 Màn 12: vẽ tranh. 🌐 Màn 13: lên mạng an toàn. 🐢 Màn 14–15: lập trình rùa vẽ hình.</li></ul>`); },
+      <ul class="how"><li>🛒 Màn 1–3: đi cửa hàng, đọc công dụng từng bộ phận rồi mua đúng.</li><li>🔧 Màn 4–6: lắp CPU, RAM, ổ cứng… vào bo mạch chủ. 🔌 Màn 7–8: cắm dây điện, dây màn hình, dây mạng.</li><li>🩺 Màn 9: sửa lỗi máy. ⌨️ Màn 10–11: tập gõ. 🎨 Màn 12: vẽ tranh. 🌐 Màn 13: lên mạng an toàn. 🐢 Màn 14–15: lập trình rùa vẽ hình.</li></ul>${menuButtons()}`); },
   action(act, el) { if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
     if (act === 'next') { app = 'play'; hideCard(); return loadLevel(LV + 1); } if (act === 'replay') { app = 'play'; hideCard(); return loadLevel(LV); } },
   pauseExtra() { return '<button class="btn ghost" data-act="replay">↺ Chơi lại màn</button>'; },
