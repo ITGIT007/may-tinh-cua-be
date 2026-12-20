@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="926f0efcccd0">
+<meta name="build" content="7d3e69e68a1b">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#2f5d9a">
+<meta name="theme-color" content="#4fc3f7">
 <title>Tự Lắp Máy Tính – Mua, Lắp Ráp và Dùng Máy Tính</title>
 <meta name="description" content="Game tìm hiểu máy tính: đi cửa hàng xem mỗi bộ phận làm gì, trả tiền mua bộ xử lý, bộ nhớ, ổ cứng, màn hình, bàn phím, chuột; về nhà lắp ráp, cắm dây điện, dây mạng, bật máy, sửa máy hỏng, tập gõ chữ, vẽ tranh, lên mạng an toàn và ra lệnh cho rùa vẽ hình. Chơi bằng bàn tay qua camera hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-  :root { --a:#ffd54f; --c1:#3949ab; --c2:#1a237e; --bd:#0d1240; --pill:rgba(26,35,126,.85); }
+  :root { --a:#ffd54f; --c1:#7e57c2; --c2:#6a1b9a; --bd:#311b92; --pill:rgba(49,27,146,.88); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#2f5d9a; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#4fc3f7; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -634,28 +634,36 @@ const LEVELS = [
   { k: 'build', name: 'Lắp ráp từ thùng máy rỗng', parts: ['main', 'cpu', 'fan', 'ram', 'ram', 'ssd', 'gpu', 'psu'], empty: true },
   { k: 'wire', name: 'Cắm dây: điện, màn hình, chuột, phím', dev: ['power', 'monitor', 'keyboard', 'mouse'], tip: '🔌 Kéo đầu dây cắm vào cổng có hình giống đầu cắm.' },
   { k: 'wire', name: 'Cắm dây: mạng, loa, điện màn hình', dev: ['power', 'monitor', 'mpower', 'keyboard', 'mouse', 'router', 'speaker'] },
+  { k: 'seq', set: 'boot', name: 'Bật và tắt máy đúng cách', z: '⚡ Bật tắt máy', tip: '⚡ Bật máy và tắt máy phải làm theo đúng thứ tự. Chạm vào các bước lần lượt từ đầu đến cuối.' },
+  { k: 'seq', set: 'pose', name: 'Ngồi đúng tư thế', z: '🪑 Tư thế', tip: '🪑 Ngồi đúng tư thế giúp mắt và lưng khoẻ. Tìm và chạm vào chỗ ngồi sai.' },
   { k: 'flow', name: 'Nhìn vào bên trong máy', tip: '🔍 Khi máy làm việc, tin tức chạy qua các bộ phận. Chạm lần lượt từng bộ phận theo đường tin tức đi.' },
   { k: 'fix', name: 'Bác sĩ máy tính: sửa lỗi', tip: '🩺 Đọc lỗi của máy rồi chọn cách sửa đúng.' },
   { k: 'fix', name: 'Đố vui: thiếu bộ phận thì sao?', q: 1, z: '🤔 Đố vui', tip: '🤔 Một bộ phận bị tháo ra. Đoán xem máy sẽ bị làm sao?' },
+  { k: 'seq', set: 'hand', name: 'Đặt tay đúng trên bàn phím', z: '🖐️ Đặt tay', tip: '🖐️ Đặt tay đúng thì gõ nhanh mà không cần nhìn bàn phím.' },
+  { k: 'seq', set: 'mouse', name: 'Tập dùng chuột', z: '🖱️ Dùng chuột', tip: '🖱️ Học di chuột, nháy chuột, nháy đúp, kéo thả và nút phải của chuột.' },
   { k: 'type', name: 'Tập gõ: chữ và từ', set: 0, tip: '⌨️ Gõ chữ được tô vàng. Hai phím F và J có gờ nhỏ để đặt ngón trỏ.' },
   { k: 'type', name: 'Tập gõ: câu ngắn', set: 1 },
   { k: 'type', name: 'Đua gõ với ốc sên', set: 2, race: 1, tip: '🐢 Gõ đúng một chữ, rùa đi một bước. Cố về đích trước ốc sên nhé!' },
   { k: 'paint', name: 'Vẽ tranh: tô màu ngôi nhà', tip: '🎨 Chọn màu rồi chạm vào phần tranh cần tô.' },
   { k: 'file', name: 'Cất đồ vào thư mục', tip: '📁 Thư mục giống ngăn tủ. Kéo mỗi thứ vào đúng ngăn để sau này tìm là thấy ngay.' },
+  { k: 'seq', set: 'slide', name: 'Làm bài trình chiếu giới thiệu em', z: '📽️ Trình chiếu', tip: '📽️ Làm một bài trình chiếu: thêm tiêu đề, đổi nền, chèn hình rồi trình chiếu.' },
   { k: 'net', name: 'Lên mạng an toàn', tip: '🌐 Muốn lên mạng phải nối mạng trước. Chỉ dùng mạng của nhà mình nhé!' },
+  { k: 'seq', set: 'secret', name: 'Giữ bí mật thông tin riêng', z: '🔐 Bí mật', tip: '🔐 Mật khẩu, địa chỉ nhà, số điện thoại là thông tin riêng. Không kể cho người lạ trên mạng.' },
   { k: 'code', name: 'Lập trình: rùa vẽ hình', set: 0, tip: '🐢 Xếp lệnh cho rùa đi và vẽ trùng hình chấm chấm, rồi bấm ▶ Chạy.' },
   { k: 'code', name: 'Lập trình: lặp lại lệnh', set: 1 },
   { k: 'code', name: 'Lập trình: vẽ chữ cái', set: 2, tip: '🔤 Rùa vẽ chữ cái! Chữ T cần đi ngược lại một đoạn: quay phải hai lần là quay đầu.' },
-  { k: 'code', name: 'Lập trình: tìm lệnh sai', set: 3, tip: '🐞 Các lệnh có một chỗ sai. Bấm ▶ Chạy xem rùa đi sai ở đâu, rồi chạm vào lệnh đó để đổi.' }
+  { k: 'code', name: 'Lập trình: tìm lệnh sai', set: 3, tip: '🐞 Các lệnh có một chỗ sai. Bấm ▶ Chạy xem rùa đi sai ở đâu, rồi chạm vào lệnh đó để đổi.' },
+  { k: 'seq', set: 'cond', name: 'Lập trình: lệnh nếu… thì…', z: '🐢 Nếu… thì…', tip: '🐢 Lệnh “nếu… thì…”: nếu điều kiện xảy ra thì rùa làm việc đó, còn không thì rùa đi thẳng.' }
 ];
-const GIFT = [['🪴', 'Cây xanh'], ['💡', 'Đèn bàn'], ['🖼️', 'Bức tranh'], ['👛', 'Ví tiền'], ['🧸', 'Gấu bông'], ['🕰️', 'Đồng hồ'], ['📚', 'Chồng sách'], ['🌍', 'Quả địa cầu'], ['🐠', 'Bể cá'], ['🔭', 'Kính thiên văn'], ['🏆', 'Cúp vàng'], ['🚀', 'Tên lửa đồ chơi'], ['🎸', 'Đàn ghi ta'], ['🐱', 'Mèo con'], ['⚽', 'Quả bóng'], ['🗺️', 'Bản đồ'], ['🪁', 'Con diều'], ['🤖', 'Rô bốt'], ['🌵', 'Cây xương rồng'], ['🎈', 'Bóng bay'], ['⭐', 'Ngôi sao'], ['🌈', 'Cầu vồng'], ['🎧', 'Tai nghe']];
-const GPOS = [[0.06, 0.84, 1.5], [0.25, 0.53, 1], [0.13, 0.26, 1.4], [0.33, 0.55, 0.8], [0.12, 0.9, 1.2], [0.47, 0.1, 1], [0.7, 0.54, 1], [0.8, 0.53, 1.1], [0.94, 0.84, 1.3], [0.42, 0.86, 1.2], [0.8, 0.29, 0.9], [0.89, 0.29, 0.9], [0.84, 0.86, 1.3], [0.55, 0.9, 1], [0.66, 0.93, 0.8], [0.3, 0.26, 1.3], [0.05, 0.1, 1], [0.74, 0.85, 1.1], [0.17, 0.53, 0.8], [0.95, 0.12, 1], [0.66, 0.08, 0.8], [0.29, 0.07, 1], [0.58, 0.3, 0.9]];
+const GIFT = [['🪴', 'Cây xanh'], ['💡', 'Đèn bàn'], ['🖼️', 'Bức tranh'], ['👛', 'Ví tiền'], ['🧸', 'Gấu bông'], ['🕰️', 'Đồng hồ'], ['📚', 'Chồng sách'], ['🌍', 'Quả địa cầu'], ['🐠', 'Bể cá'], ['🔭', 'Kính thiên văn'], ['🎹', 'Đàn phím'], ['🌻', 'Hoa hướng dương'], ['🏆', 'Cúp vàng'], ['🚀', 'Tên lửa đồ chơi'], ['🎸', 'Đàn ghi ta'], ['📷', 'Máy ảnh'], ['🦖', 'Khủng long'], ['🐱', 'Mèo con'], ['⚽', 'Quả bóng'], ['🗺️', 'Bản đồ'], ['🪁', 'Con diều'], ['🤖', 'Rô bốt'], ['🎨', 'Bảng màu'], ['🌵', 'Cây xương rồng'], ['🚂', 'Tàu hoả'], ['🎈', 'Bóng bay'], ['⭐', 'Ngôi sao'], ['🌈', 'Cầu vồng'], ['🎧', 'Tai nghe'], ['🏀', 'Bóng rổ']];
+const GPOS = [[0.06, 0.84, 1.5], [0.25, 0.53, 1], [0.13, 0.26, 1.4], [0.33, 0.55, 0.8], [0.12, 0.9, 1.2], [0.47, 0.1, 1], [0.7, 0.54, 1], [0.8, 0.53, 1.1], [0.94, 0.84, 1.3], [0.42, 0.86, 1.2], [0.22, 0.1, 0.9], [0.03, 0.53, 0.9], [0.8, 0.29, 0.9], [0.89, 0.29, 0.9], [0.84, 0.86, 1.3], [0.38, 0.08, 0.8], [0.3, 0.9, 1], [0.55, 0.9, 1], [0.66, 0.93, 0.8], [0.3, 0.26, 1.3], [0.05, 0.1, 1], [0.74, 0.85, 1.1], [0.56, 0.53, 0.9], [0.17, 0.53, 0.8], [0.9, 0.55, 0.9], [0.95, 0.12, 1], [0.66, 0.08, 0.8], [0.29, 0.07, 1], [0.58, 0.3, 0.9], [0.48, 0.28, 0.9]];
 const ZONE = i => LEVELS[i].z || ({ budget: '👛 Tiêu tiền', flow: '🔍 Bên trong', file: '📁 Thư mục', shop: '🛒 Cửa hàng', build: '🔧 Lắp ráp', wire: '🔌 Cắm dây', fix: '🩺 Sửa lỗi', type: '⌨️ Tập gõ', paint: '🎨 Vẽ tranh', net: '🌐 Lên mạng', code: '🐢 Lập trình' })[LEVELS[i].k];
 let LV = 0, lv = null, miss = 0, won = false, startT = 0, banner = null, parts = [], land = true, drag = null, downAt = null, wait = 0;
 let S = {}; // trạng thái của màn đang chơi
 const prog = loadLS('mtcb_prog', { stars: {}, best: {} });
 if (!prog.v) { const M = [0, 1, 2, 4, 5, 6, 7, 8, 10, 12, 13, 15, 17, 18, 19]; for (const key of ['stars', 'best']) { const o = {}; for (const k in prog[key]) if (M[+k] != null) o[M[+k]] = prog[key][k]; prog[key] = o; } prog.v = 2; saveLS('mtcb_prog', prog); }
 if (prog.v === 2) { for (const key of ['stars', 'best']) { const o = {}; for (const k in prog[key]) o[+k >= 4 ? +k + 1 : k] = prog[key][k]; prog[key] = o; } prog.v = 3; saveLS('mtcb_prog', prog); }
+if (prog.v === 3) { const M = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 17, 18, 19, 20, 21, 23, 25, 26, 27, 28]; for (const key of ['stars', 'best']) { const o = {}; for (const k in prog[key]) if (M[+k] != null) o[M[+k]] = prog[key][k]; prog[key] = o; } prog.v = 4; saveLS('mtcb_prog', prog); }
 const unlocked = i => kitUnlocked(prog.stars, i);
 const inR = (r, x, y) => r && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
 const fnt = (w, px) => `${px < 22 && w > 700 ? 700 : w} ${px}px "Baloo 2", "Segoe UI", sans-serif`; // chữ nhỏ dùng nét vừa cho rõ, không bị nhoè
@@ -671,8 +679,12 @@ function bgRoom(c, desk) { const key = W + 'x' + H + ':' + DPR + ':' + (desk || 
   if (bgK !== key) { bgK = key; bgC = document.createElement('canvas'); bgC.width = Math.round(W * DPR); bgC.height = Math.round(H * DPR); const g = bgC.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0); bgPaint(g, desk); }
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bgC, 0, 0); c.restore(); }
 function bgPaint(c, desk) {
-  c.fillStyle = '#2f5d9a'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255,255,255,0.09)'; const ds = Math.max(24, 36 * U); for (let yy = 0, r = 0; yy < H + ds; yy += ds, r++) for (let xx = (r % 2) * ds / 2; xx < W + ds; xx += ds) { c.beginPath(); c.arc(xx, yy, ds * 0.11, 0, TAU); c.fill(); }
-  if (desk) { const dy = desk; c.fillStyle = INK; c.fillRect(0, dy - 3, W, 3); c.fillStyle = '#e0a868'; c.fillRect(0, dy, W, H - dy); c.fillStyle = 'rgba(120,70,20,0.15)'; for (let y = dy + 14; y < H; y += 22) c.fillRect(0, y, W, 2); }
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#4fc3f7'); g.addColorStop(1, '#b3e5fc'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const R = mulberry(7), ds = Math.max(30, 44 * U), DOT = ['#fff176', '#f48fb1', '#a5d6a7', '#ffffff', '#ffcc80', '#ce93d8'];
+  for (let yy = 0, r = 0; yy < H + ds; yy += ds, r++) for (let xx = (r % 2) * ds / 2; xx < W + ds; xx += ds) { c.globalAlpha = 0.55; c.fillStyle = DOT[Math.floor(R() * DOT.length)]; c.beginPath(); c.arc(xx + (R() - 0.5) * ds * 0.3, yy + (R() - 0.5) * ds * 0.3, ds * (0.07 + R() * 0.06), 0, TAU); c.fill(); }
+  c.globalAlpha = 0.75; c.fillStyle = '#fff'; const cl = (x, y, k) => { for (const [dx, dy, rr] of [[0, 0, 1], [0.9, -0.35, 1.2], [1.9, 0, 0.95], [0.9, 0.25, 1]]) { c.beginPath(); c.arc(x + dx * k, y + dy * k, rr * k, 0, TAU); c.fill(); } };
+  const ck = Math.max(18, Math.min(W, H) * 0.05); cl(W * 0.06, H * 0.2, ck); cl(W * 0.7, H * 0.12, ck * 0.8); cl(W * 0.42, H * 0.55, ck * 0.7); cl(W * 0.85, H * 0.7, ck); c.globalAlpha = 1;
+  if (desk) { const dy = desk; c.fillStyle = INK; c.fillRect(0, dy - 3, W, 3); c.fillStyle = '#ffb74d'; c.fillRect(0, dy, W, H - dy); c.fillStyle = 'rgba(230,120,20,0.18)'; for (let y = dy + 14; y < H; y += 22) c.fillRect(0, y, W, 2); }
 }
 
 /* ---------------- vẽ các bộ phận (khung vuông cạnh s, tâm x,y) ---------------- */
@@ -872,10 +884,10 @@ function drawWire(c, t) {
   // ổ điện
   stk(c, S.strip.x, S.strip.y, S.strip.w, S.strip.h, 10, '#eceff1', 4); c.fillStyle = '#e53935'; roundRect(c, S.strip.x + 8, S.strip.y + 10, 20, 20, 5); c.fill(); c.stroke(); c.fillStyle = INK; c.font = fnt(700, 12); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Ổ điện', S.strip.x + 34, S.strip.y + 20);
   // mặt sau thùng máy
-  stk(c, B.x, B.y, B.w, B.h, 12, '#546e7a', 7); c.fillStyle = '#546e7a'; roundRect(c, B.x + 8, B.y + 8, B.w - 16, B.h * 0.2, 8); c.fill(); c.fillStyle = '#fff'; c.font = fnt(800, Math.max(11, B.w * 0.08)); c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText('Mặt sau thùng máy', B.x + B.w / 2, B.y - 4, B.w + 40);
+  stk(c, B.x, B.y, B.w, B.h, 12, '#546e7a', 7); c.fillStyle = '#546e7a'; roundRect(c, B.x + 8, B.y + 8, B.w - 16, B.h * 0.2, 8); c.fill(); c.fillStyle = INK; c.font = fnt(800, Math.max(13, B.w * 0.08)); c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText('Mặt sau thùng máy', B.x + B.w / 2, B.y - 4, B.w + 40);
   for (const p of S.ports) drawPort(c, p, t);
   // thiết bị
-  const used = new Set(S.cables.map(cb => DEVW[cb.d][0])); for (const k in S.devs) { if (k === 'outlet' || !used.has(k)) continue; const [x, y] = S.devs[k], s = S.ds; drawPart(c, k, x, y, s, t); if (k === 'monitor' && S.on) { c.fillStyle = '#fff'; c.font = fnt(800, s * 0.1); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.boot < 1.2 ? '…' : 'Xin chào! 👋', x, y - s * 0.07); } c.fillStyle = '#fff'; c.font = fnt(800, Math.max(13, s * 0.11)); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(PART[k][0], x, y + s * 0.41); }
+  const used = new Set(S.cables.map(cb => DEVW[cb.d][0])); for (const k in S.devs) { if (k === 'outlet' || !used.has(k)) continue; const [x, y] = S.devs[k], s = S.ds; drawPart(c, k, x, y, s, t); if (k === 'monitor' && S.on) { c.fillStyle = '#fff'; c.font = fnt(800, s * 0.1); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.boot < 1.2 ? '…' : 'Xin chào! 👋', x, y - s * 0.07); } c.fillStyle = INK; c.font = fnt(800, Math.max(13, s * 0.11)); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(PART[k][0], x, y + s * 0.41); }
   for (const cb of S.cables) { const dir = cb.port ? 0 : Math.PI; drawPlugHead(c, cb.type, cb.x, cb.y + (cb.port ? 10 : 0), Math.max(9, S.ports[0].r * 0.62), dir === 0 ? 0 : 0); }
   const all = S.cables.every(q => q.port); S.pw.off = !all || S.on; btn(c, S.pw, S.on ? '✅ Máy đã chạy' : '⏻ Bật máy', all ? '#a5d6a7' : CREAM);
 }
@@ -1079,7 +1091,7 @@ function opIcon(c, op, x, y, r) { c.save(); c.translate(x, y); c.strokeStyle = I
   c.restore(); }
 function drawCode(c, t) {
   bgRoom(c); const G = S.grid, cs = G.s / GN; stk(c, G.x - 14, G.y - 14, G.s + 28, G.s + 28, 14, '#ffffff', 6);
-  c.fillStyle = '#fff'; c.font = fnt(800, 16); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(`🐢 Bài ${Math.min(S.pi + 1, 3)}/3: ${S.P.n}${S.P.bug ? ' (tìm lệnh sai)' : S.P.rep ? ' (dùng 🔁 lặp lại)' : ''}`, G.x - 14, G.y - 20);
+  c.fillStyle = INK; c.font = fnt(800, 16); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(`🐢 Bài ${Math.min(S.pi + 1, 3)}/3: ${S.P.n}${S.P.bug ? ' (tìm lệnh sai)' : S.P.rep ? ' (dùng 🔁 lặp lại)' : ''}`, G.x - 14, G.y - 20);
   c.strokeStyle = 'rgba(57,73,171,0.18)'; c.lineWidth = 1; for (let k = 0; k <= GN; k++) { c.beginPath(); c.moveTo(G.x + k * cs, G.y); c.lineTo(G.x + k * cs, G.y + G.s); c.moveTo(G.x, G.y + k * cs); c.lineTo(G.x + G.s, G.y + k * cs); c.stroke(); }
   c.fillStyle = 'rgba(57,73,171,0.35)'; for (let i = 0; i <= GN; i++) for (let j = 0; j <= GN; j++) { c.beginPath(); c.arc(G.x + i * cs, G.y + j * cs, 2.5, 0, TAU); c.fill(); }
   c.lineCap = 'round'; c.setLineDash([cs * 0.12, cs * 0.14]); c.strokeStyle = '#9fa8da'; c.lineWidth = Math.max(5, cs * 0.12); for (const k of S.target) { const [a, b] = k.split('-').map(Number); c.beginPath(); c.moveTo(G.x + Math.floor(a / 10) * cs, G.y + (a % 10) * cs); c.lineTo(G.x + Math.floor(b / 10) * cs, G.y + (b % 10) * cs); c.stroke(); } c.setLineDash([]);
@@ -1190,7 +1202,7 @@ function drawFlow(c, t) { bgRoom(c); const T = TASKS[Math.min(S.ti, TASKS.length
   if (S.pkt) { const a = flowNode(S.pkt.a), b = flowNode(S.pkt.b), k = Math.min(1, S.pkt.t / 0.6), m = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; ln(a, m, 14, INK); ln(a, m, 8, '#ffd54f'); }
   for (const n of S.nodes) { const at = T.p.indexOf(n.id), passed = at >= 0 && at < S.step, cur = at === S.step - 1 && !S.pkt, hov = Math.abs(n.x - ptr.x) < n.w / 2 && Math.abs(n.y - ptr.y) < n.h / 2;
     stk(c, n.x - n.w / 2, n.y - n.h / 2 - (hov ? 2 : 0), n.w, n.h, 14, cur ? '#ffd54f' : passed ? '#c8e6c9' : CREAM, 4); drawPart(c, n.id, n.x, n.y - (hov ? 2 : 0), s * 0.92, t);
-    c.fillStyle = '#fff'; c.font = fnt(800, Math.max(11, Math.min(15, s * 0.19))); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(PART[n.id][0], n.x, n.y + n.h / 2 + 8, s * 1.9); }
+    c.fillStyle = INK; c.font = fnt(800, Math.max(13, Math.min(16, s * 0.2))); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(PART[n.id][0], n.x, n.y + n.h / 2 + 8, s * 1.9); }
   const bub = (x, y, r) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); c.font = `${r * 1.15}px "Segoe UI Emoji", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText(T.e, x, y + 2); };
   if (S.pkt) { const a = flowNode(S.pkt.a), b = flowNode(S.pkt.b), k = Math.min(1, S.pkt.t / 0.6); bub(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, s * 0.3); }
   else if (S.step < T.p.length) { const n = flowNode(T.p[S.step - 1]); bub(n.x + n.w / 2, n.y - n.h / 2 + Math.sin(t * 5) * 3, s * 0.26); }
@@ -1245,21 +1257,255 @@ function drawRoom(c, t) { bgRoom(c); const R = S.R, X = u => R.x + u * R.w, Y = 
   btn(c, S.back, '⬅ Chọn màn', CREAM); }
 
 /* =====================================================================
+   12. BÀI HỌC THÊM: bật tắt máy, tư thế ngồi, đặt tay, dùng chuột,
+       trình chiếu, giữ bí mật thông tin, lệnh nếu… thì…
+   ===================================================================== */
+const EMO = px => `${Math.round(px)}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+const POSEQ = [
+  ['Dùng máy tính khoảng bao lâu thì nên nghỉ cho mắt?', ['Khoảng 20 đến 30 phút', 'Chơi liền ba tiếng', 'Không cần nghỉ'], 'Cứ khoảng 20 đến 30 phút, nghỉ vài phút và nhìn ra xa cho mắt đỡ mỏi.', '⏰'],
+  ['Khi nghỉ mắt, em nên làm gì?', ['Nhìn ra xa, chớp mắt vài lần', 'Dí mắt sát màn hình', 'Dụi mắt thật mạnh'], 'Nhìn ra xa và chớp mắt giúp mắt được thư giãn.', '👀'],
+  ['Tay đặt trên bàn phím thế nào là đúng?', ['Thả lỏng, cổ tay thẳng', 'Gồng cứng, nhấc cao cổ tay', 'Đè thật mạnh lên phím'], 'Tay thả lỏng, cổ tay thẳng thì gõ lâu không mỏi.', '⌨️'],
+  ['Nên đặt màn hình thế nào?', ['Tránh nắng chiếu thẳng vào màn hình', 'Để nắng chiếu thẳng vào màn hình', 'Bật độ sáng thật chói'], 'Nắng chiếu vào màn hình gây chói, làm mỏi mắt.', '🪟']];
+const BOOTON = [['🔌', 'Cắm phích điện, bật công tắc ổ cắm', 'Máy cần có điện trước tiên.'], ['🖥️', 'Bật nút nguồn của màn hình', 'Bật màn hình để chuẩn bị xem hình.'], ['🔘', 'Bấm nút nguồn trên thùng máy', 'Nút nguồn trên thùng máy làm máy bắt đầu chạy.'], ['⏳', 'Chờ máy khởi động xong mới dùng', 'Máy cần một chút thời gian để chuẩn bị.']];
+const BOOTOFF = [['💾', 'Lưu bài và đóng các phần mềm', 'Lưu bài trước để không bị mất.'], ['🪟', 'Bấm nút Bắt đầu ở góc màn hình', 'Nút Bắt đầu mở bảng chọn có nút Tắt máy.'], ['⏻', 'Chọn Tắt máy', 'Tắt bằng nút Tắt máy trên màn hình là cách đúng.'], ['🌙', 'Chờ máy tắt hẳn rồi tắt màn hình', 'Đợi máy tắt hẳn rồi mới tắt màn hình và công tắc điện.']];
+const BOOTQ = [
+  ['Đang dùng mà rút phích điện để tắt máy thì sao?', ['Có thể mất bài, hỏng máy', 'Máy tắt nhanh hơn, rất tốt', 'Không sao cả'], 'Phải tắt bằng nút Tắt máy trên màn hình để máy cất bài cẩn thận.', '⚠️'],
+  ['Tay đang ướt có nên bật máy tính không?', ['Không, phải lau khô tay trước', 'Có, không sao đâu', 'Có, ướt càng tốt'], 'Nước dẫn điện. Tay ướt chạm vào ổ điện có thể bị điện giật.', '💧'],
+  ['Máy bị đứng, bấm gì cũng không được. Em làm gì?', ['Nhờ người lớn giúp', 'Đập vào màn hình', 'Rút hết dây ra'], 'Khi máy có lỗi, hãy nhờ bố mẹ hoặc thầy cô giúp.', '🙋']];
+const FM = { q: 0, a: 0, z: 0, w: 1, s: 1, x: 1, e: 2, d: 2, c: 2, r: 3, t: 3, f: 3, g: 3, v: 3, b: 3, y: 4, u: 4, h: 4, j: 4, n: 4, m: 4, i: 5, k: 5, o: 6, l: 6, p: 7, ';': 7 };
+const FCOL = ['#ef9a9a', '#ffcc80', '#fff59d', '#a5d6a7', '#80deea', '#90caf9', '#ce93d8', '#f48fb1'];
+const FNAME = ['Út trái', 'Áp út trái', 'Giữa trái', 'Trỏ trái', 'Trỏ phải', 'Giữa phải', 'Áp út phải', 'Út phải'];
+const HOMEK = [['Ngón trỏ tay trái', 'f', 'Phím F có gờ nổi nhỏ, sờ là biết.'], ['Ngón trỏ tay phải', 'j', 'Phím J cũng có gờ nổi nhỏ.'], ['Ngón giữa tay trái', 'd', 'Ngón giữa trái nằm ngay bên trái ngón trỏ, trên phím D.'], ['Ngón giữa tay phải', 'k', 'Ngón giữa phải nằm ngay bên phải ngón trỏ, trên phím K.'], ['Ngón áp út tay trái', 's', 'Ngón áp út trái đặt trên phím S.'], ['Ngón áp út tay phải', 'l', 'Ngón áp út phải đặt trên phím L.'], ['Ngón út tay trái', 'a', 'Ngón út trái đặt trên phím A, đầu hàng phím.'], ['Hai ngón cái', ' ', 'Hai ngón cái đặt trên phím cách dài nhất.']];
+const HANDQ = ['Vì sao phím F và J có gờ nổi nhỏ?', ['Để sờ là biết chỗ đặt ngón trỏ', 'Để trang trí cho đẹp', 'Vì phím bị hỏng'], 'Nhờ gờ nổi, không cần nhìn cũng đặt tay đúng chỗ.', '☝️'];
+const CHATQ = [
+  ['Nhà bạn ở đâu thế?', ['Mình không nói địa chỉ nhà với người lạ.', 'Nhà mình ở số 5 phố Hoa nhé.', 'Nhà mình ngay cạnh trường.'], 'Địa chỉ nhà là thông tin riêng, không kể cho người lạ trên mạng.'],
+  ['Cho mình mật khẩu trò chơi của bạn nhé?', ['Không, mật khẩu là bí mật.', 'Được, mật khẩu là 123456.', 'Để mình gửi cho bạn ngay.'], 'Mật khẩu là bí mật, chỉ em và bố mẹ biết.'],
+  ['Gửi ảnh của bạn cho mình xem đi!', ['Mình phải hỏi bố mẹ trước.', 'Ừ, mình gửi luôn đây.', 'Mình gửi cả ảnh nhà mình nữa.'], 'Không gửi ảnh cho người lạ. Hỏi bố mẹ trước khi gửi bất cứ thứ gì.'],
+  ['Mai mình hẹn gặp nhau ở công viên nhé?', ['Không, mình sẽ kể với bố mẹ.', 'Được, mình đi một mình.', 'Ừ, đừng nói với bố mẹ nhé.'], 'Không đi gặp người chỉ quen trên mạng. Kể ngay với bố mẹ.'],
+  ['Số điện thoại của mẹ bạn là gì?', ['Mình không cho người lạ số điện thoại.', 'Số của mẹ mình là 0912…', 'Để mình đọc cả số của bố.'], 'Số điện thoại cũng là thông tin riêng của gia đình.']];
+const PWQ = [
+  ['Mật khẩu nào khó đoán nhất?', ['Meo#Xanh27', '123456', 'tenminh'], 'Mật khẩu tốt thì dài, có chữ hoa, chữ thường, số và kí hiệu.', '🔐'],
+  ['Ai được biết mật khẩu của em?', ['Chỉ em và bố mẹ', 'Bạn bè trong lớp', 'Bất kì ai hỏi'], 'Mật khẩu chỉ em và bố mẹ được biết.', '🤫'],
+  ['Có người lạ nhắn tin làm em sợ. Em làm gì?', ['Không trả lời, kể ngay với bố mẹ', 'Nhắn lại cãi nhau', 'Giữ bí mật một mình'], 'Gặp điều đáng sợ trên mạng, hãy kể ngay với bố mẹ hoặc thầy cô.', '🙋']];
+const SLIDEQ = [
+  ['Muốn thêm một trang chiếu mới, em bấm nút nào?', ['➕ Trang mới', '▶ Trình chiếu', '🎨 Đổi nền'], 'Nút ➕ Trang mới thêm một trang chiếu.', '📽️'],
+  ['Bấm ▶ Trình chiếu để làm gì?', ['Xem bài trên cả màn hình', 'Xoá hết bài', 'Tắt máy tính'], 'Trình chiếu là xem bài to trên cả màn hình, từng trang một.', '▶️']];
+const CONDQ = [
+  ['Nếu trời mưa thì em…', ['Mặc áo mưa, mang ô', 'Đội mũ lưỡi trai', 'Đeo kính râm'], 'Nếu điều kiện “trời mưa” xảy ra thì làm việc “mang áo mưa”.', '🌧️'],
+  ['Nếu đèn giao thông màu đỏ thì…', ['Dừng lại chờ', 'Chạy thật nhanh qua', 'Cứ đi tiếp'], 'Đèn đỏ là điều kiện để dừng lại.', '🚦'],
+  ['Nếu máy tính báo pin yếu thì em…', ['Cắm sạc cho máy', 'Tắt màn hình đi', 'Chơi tiếp thật lâu'], 'Pin yếu thì cắm sạc để máy không bị tắt ngang.', '🔋'],
+  ['Lệnh “Nếu phía trước là tường thì rẽ phải”. Khi phía trước KHÔNG có tường, rùa làm gì?', ['Đi thẳng tiếp', 'Rẽ phải', 'Dừng lại'], 'Điều kiện không xảy ra thì không làm việc trong lệnh “nếu”, rùa đi thẳng như bình thường.', '🐢']];
+const MAZES = [
+  { map: ['#######', '#S....#', '#####.#', '#G....#', '#######'], d: 1, n: 1 },
+  { map: ['#######', '#....S#', '#.#####', '#....G#', '#######'], d: 3, n: 1 },
+  { map: ['#######', '#S.*..#', '#####.#', '#G.*..#', '#######'], d: 1, n: 2 }];
+const R1 = ['Dừng lại', 'Rẽ trái', 'Rẽ phải'], R2 = ['Dừng lại', 'Đi qua', 'Nhặt sao'];
+const mcq = (q, R) => ({ t: 'mc', p: q[0], opts: shuffle(q[1].map((x, i) => ({ x, ok: i === 0 })), R), w: q[2], e: q[3] });
+const SEQ = {
+  boot: R => [{ t: 'order', p: 'Chạm vào các bước BẬT máy theo đúng thứ tự.', it: BOOTON, pic: 'on', end: 'Bật máy xong rồi! Có điện, bật màn hình, bấm nút nguồn, chờ máy khởi động.' }, { t: 'order', p: 'Chạm vào các bước TẮT máy theo đúng thứ tự.', it: BOOTOFF, pic: 'off', end: 'Tắt máy đúng cách: lưu bài, bấm Bắt đầu, chọn Tắt máy, chờ máy tắt hẳn.' }, ...shuffle(BOOTQ, R).slice(0, 2).map(q => mcq(q, R))],
+  pose: R => [{ t: 'pose', p: 'Bạn này ngồi sai mấy chỗ. Chạm vào từng chỗ sai để sửa lại.' }, { t: 'pose', p: 'Lại có chỗ ngồi sai. Tìm và chạm để sửa nhé.' }, ...shuffle(POSEQ, R).slice(0, 2).map(q => mcq(q, R))],
+  hand: R => [{ t: 'home' }, { t: 'finger', keys: shuffle([...'qwertyuiopasdghzxcvbnm'], R).slice(0, 5) }, mcq(HANDQ, R)],
+  mouse: () => ['hover', 'click', 'dbl', 'drag', 'right'].map(k => ({ t: 'mouse', k })),
+  slide: R => [{ t: 'slide' }, ...SLIDEQ.map(q => mcq(q, R))],
+  secret: R => [...shuffle(CHATQ, R).slice(0, 4).map(q => ({ ...mcq([q[0], q[1], q[2], '💬'], R), chat: 1, p: 'Một người lạ nhắn tin cho em. Chọn câu trả lời đúng.', q: q[0] })), ...shuffle(PWQ, R).slice(0, 2).map(q => mcq(q, R))],
+  cond: R => { const cq = shuffle(CONDQ, R); return [{ t: 'maze', m: 0 }, mcq(cq[0], R), { t: 'maze', m: 1 }, mcq(cq[1], R), { t: 'maze', m: 2 }, mcq(cq[2], R)]; }
+};
+const seqStep = () => S.steps[Math.min(S.si, S.steps.length - 1)];
+function initSeq() { const R = mulberry(4200 + Math.floor(Math.random() * 9999)); S = { steps: SEQ[lv.set](R), si: 0, wt: 0, R, desk: { trash: 0, open: 0, sel: null, menu: 0 }, btns: [] }; seqStart(); }
+function seqStart() { const st = seqStep(); st.bad = new Set(); st.done = 0; st.mm = 0; (SEQI[st.t] || (() => { }))(st); layoutSeq(); updHud(); }
+function seqNext() { S.si++; if (S.si >= S.steps.length) { updHud(); return finish(0.3); } seqStart(); }
+function seqGood(msg, d) { const st = seqStep(); st.done = 1; sfx.good(); kitGood(); if (window.FX) FX.progress(S.si + 1); if (msg) toast('✅ ' + msg, 4500); S.wt = d || 2.4; burst(W / 2, H * 0.45); updHud(); }
+function seqBad(msg) { const st = seqStep(); st.mm++; miss++; kitMiss(); sfx.wrong(); toast('🤔 ' + msg, 4500); updHud(); }
+function seqPrompt(st) { if (st.t === 'mc') return st.chat ? st.p : st.p; if (st.t === 'home') return st.k < HOMEK.length ? `Đặt ${HOMEK[st.k][0].toLowerCase()} lên phím nào? Chạm vào phím đó.` : 'Hai tay đã đặt đúng chỗ!'; if (st.t === 'finger') { const ch = st.keys[Math.min(st.qi, st.keys.length - 1)]; return `Phím ${ch.toUpperCase()} do ngón nào gõ? (${Math.min(st.qi + 1, st.keys.length)}/${st.keys.length})`; }
+  if (st.t === 'mouse') return { hover: 'Di chuột: đưa mũi tên tới ngôi sao ⭐ (hoặc chạm vào ngôi sao).', click: 'Nháy chuột (bấm nút trái một lần) vào Thùng rác để chọn.', dbl: 'Nháy đúp (bấm nút trái hai lần thật nhanh) vào thư mục Ảnh để mở.', drag: 'Kéo thả: giữ nút trái, kéo tệp Bản nháp vào Thùng rác rồi thả ra.', right: 'Chuột có hai nút. Muốn mở bảng chọn thêm, bấm nút nào trên con chuột?' }[st.k];
+  if (st.t === 'slide') return ['Bấm vào ô “Bấm để thêm tiêu đề” trên trang chiếu.', 'Chọn một tiêu đề cho trang chiếu.', 'Bấm nút 🎨 Đổi nền.', 'Chọn màu nền em thích.', 'Bấm nút 🖼️ Chèn hình.', 'Chọn hình về sở thích của em.', 'Bấm nút ➕ Trang mới để thêm trang thứ hai.', 'Bấm nút ▶ Trình chiếu để xem bài.', 'Đang trình chiếu…'][st.sg];
+  if (st.t === 'maze') return MAZES[st.m].n > 1 ? 'Chọn lệnh “nếu… thì…” để rùa nhặt hết sao rồi về nhà 🏠, rồi bấm ▶ Chạy.' : 'Chọn việc rùa làm khi phía trước là tường để rùa về nhà 🏠, rồi bấm ▶ Chạy.';
+  return st.p || ''; }
+function layoutSeq() { const top = Math.max(60 * U, hudBottom(10 * U)), ph = land ? 60 : 74; S.P = { x: 12, y: top + 4, w: W - 24, h: ph }; S.A = { x: 12, y: S.P.y + ph + 14, w: W - 24, h: H - (S.P.y + ph + 14) - 14 }; S.btns = []; const st = seqStep(); (SEQL[st.t] || (() => { }))(st); }
+const OPTC = ['#ff7043', '#29b6f6', '#66bb6a', '#ab47bc', '#ffca28'];
+function optBtn(c, b, txt, fill) { const hov = inR(b, ptr.x, ptr.y) && !b.off; c.globalAlpha = b.off ? 0.45 : 1; stk(c, b.x, b.y - (hov ? 2 : 0), b.w, b.h, 14, fill || CREAM, 4); if (!fill || fill === CREAM) { c.save(); roundRect(c, b.x, b.y - (hov ? 2 : 0), b.w, b.h, 14); c.clip(); c.fillStyle = OPTC[(b.i != null ? b.i : b.rule != null ? b.rule : 0) % OPTC.length]; c.fillRect(b.x, b.y - (hov ? 2 : 0), 12, b.h); c.restore(); c.strokeStyle = INK; c.lineWidth = 2.5; roundRect(c, b.x, b.y - (hov ? 2 : 0), b.w, b.h, 14); c.stroke(); } const fs = Math.max(14, Math.min(b.h * 0.3, land ? 20 : 17)); c.font = fnt(800, fs); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; const ls = wrapText(c, txt, b.w - 20).slice(0, 2); ls.forEach((l, i) => c.fillText(l, b.x + b.w / 2, b.y - (hov ? 2 : 0) + b.h / 2 + (i - (ls.length - 1) / 2) * fs * 1.15)); c.globalAlpha = 1; }
+function promptBox(c, txt) { const P = S.P; stk(c, P.x, P.y, P.w, P.h, 16, CREAM); c.save(); roundRect(c, P.x, P.y, P.w, P.h, 16); c.clip(); const pg = c.createLinearGradient(P.x, 0, P.x + P.w, 0); ['#ff7043', '#ffca28', '#66bb6a', '#29b6f6', '#ab47bc'].forEach((col, i) => pg.addColorStop(i / 4, col)); c.fillStyle = pg; c.fillRect(P.x, P.y, P.w, 7); c.restore(); c.strokeStyle = INK; c.lineWidth = 2.5; roundRect(c, P.x, P.y, P.w, P.h, 16); c.stroke(); const fs = land ? 20 : 17; c.font = fnt(800, fs); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; const ls = wrapText(c, txt, P.w - 28).slice(0, 3), lh = fs * 1.2; ls.forEach((l, i) => c.fillText(l, P.x + P.w / 2, P.y + P.h / 2 + (i - (ls.length - 1) / 2) * lh)); }
+
+/* ---- câu hỏi chọn đáp án (cũng dùng cho tin nhắn người lạ) ---- */
+function mcLay(st) { const A = S.A, n = st.opts.length, bh = land ? 60 : 62, g = 10;
+  if (land) { const bw = A.w * 0.5 - 8, tot = n * bh + (n - 1) * g, y0 = A.y + (A.h - tot) / 2; st.opts.forEach((o, i) => S.btns.push({ i, x: A.x + A.w * 0.5 + 8, y: y0 + i * (bh + g), w: bw, h: bh })); S.pic = { x: A.x, y: A.y, w: A.w * 0.5 - 8, h: A.h }; }
+  else { const y0 = A.y + A.h - n * bh - (n - 1) * g; st.opts.forEach((o, i) => S.btns.push({ i, x: A.x, y: y0 + i * (bh + g), w: A.w, h: bh })); S.pic = { x: A.x, y: A.y, w: A.w, h: y0 - A.y - 14 }; } }
+function mcDown(st, x, y) { const b = S.btns.find(b => inR(b, x, y)); if (!b || st.bad.has(b.i)) return; const o = st.opts[b.i]; if (o.ok) { st.ans = o.x; seqGood(st.w); } else { st.bad.add(b.i); seqBad(st.mm >= 1 ? `Chưa đúng. ${st.w}` : (st.chat ? 'Câu trả lời này chưa an toàn. Nghĩ lại nhé.' : 'Chưa đúng. Đọc kỹ rồi chọn lại nhé.')); } }
+function bubble(c, x, y, maxW, txt, fill, right) { const fs = land ? 18 : 16; c.font = fnt(700, fs); const ls = wrapText(c, txt, maxW - 24), w = Math.min(maxW, Math.max(...ls.map(l => c.measureText(l).width)) + 28), h = ls.length * fs * 1.25 + 18, bx = right ? x - w : x; stk(c, bx, y, w, h, 14, fill, 3); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; ls.forEach((l, i) => c.fillText(l, bx + 14, y + 9 + i * fs * 1.25)); return h; }
+function mcDraw(c, st, t) { const P = S.pic;
+  if (st.chat) { stk(c, P.x, P.y, P.w, P.h, 16, '#e3f2fd'); c.fillStyle = '#1565c0'; roundRect(c, P.x + 2, P.y + 2, P.w - 4, 40, 14); c.fill(); c.fillStyle = '#fff'; c.font = fnt(800, 17); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('💬 Tin nhắn từ người lạ', P.x + 14, P.y + 22);
+    c.font = EMO(30); c.fillText('❓', P.x + 10, P.y + 72); let y = P.y + 54; y += bubble(c, P.x + 50, y, P.w - 70, st.q, '#fff', 0) + 12; if (st.done) bubble(c, P.x + P.w - 12, y, P.w - 70, st.ans, '#c8e6c9', 1); return; }
+  stk(c, P.x, P.y, P.w, P.h, 16, '#fff9c4'); c.font = EMO(Math.min(P.h * 0.55, P.w * 0.4)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText(st.e, P.x + P.w / 2, P.y + P.h / 2 + Math.sin(t * 2) * 3); }
+
+/* ---- sắp xếp các bước ---- */
+function orderInit(st) { st.k = 0; st.cards = shuffle(st.it.map((x, i) => i), S.R); }
+function orderLay(st) { const A = S.A, n = st.it.length, bh = land ? 58 : 60, g = 10;
+  if (land) { const bw = A.w * 0.55 - 8, tot = n * bh + (n - 1) * g, y0 = A.y + (A.h - tot) / 2; st.cards.forEach((ix, j) => S.btns.push({ i: ix, x: A.x + A.w * 0.45 + 8, y: y0 + j * (bh + g), w: bw, h: bh })); S.pic = { x: A.x, y: A.y, w: A.w * 0.45 - 8, h: A.h }; }
+  else { const y0 = A.y + A.h - n * bh - (n - 1) * g; st.cards.forEach((ix, j) => S.btns.push({ i: ix, x: A.x, y: y0 + j * (bh + g), w: A.w, h: bh })); S.pic = { x: A.x, y: A.y, w: A.w, h: y0 - A.y - 14 }; } }
+function orderDown(st, x, y) { const b = S.btns.find(b => inR(b, x, y)); if (!b || b.i < st.k) return; if (b.i === st.k) { st.k++; sfx.snap(); toast(`✔ Bước ${st.k}: ${st.it[b.i][2]}`, 3000); if (st.k >= st.it.length) seqGood(st.end, 2.8); } else seqBad(st.mm >= 1 ? `Chưa đúng. Bước ${st.k + 1} là: ${st.it[st.k][1].toLowerCase()}.` : `Đây chưa phải bước ${st.k + 1}. Nghĩ xem việc gì phải làm trước?`); }
+function orderDraw(c, st, t) { const P = S.pic; stk(c, P.x, P.y, P.w, P.h, 16, '#e1f5fe'); const s = Math.min(P.w * 0.42, P.h * 0.62), k = st.k, on = st.pic === 'on';
+  const stage = on ? k : 4 - k; const lit = stage >= 2, run = stage >= 3, ready = stage >= 4;
+  drawPart(c, 'monitor', P.x + P.w * 0.38, P.y + P.h * 0.48, s, t); drawPart(c, 'case', P.x + P.w * 0.8, P.y + P.h * 0.52, s * 0.75, t);
+  const sx = P.x + P.w * 0.38, sy = P.y + P.h * 0.44; c.fillStyle = ready ? '#4fc3f7' : run ? '#283593' : lit ? '#37474f' : '#111'; roundRect(c, sx - s * 0.36, sy - s * 0.24, s * 0.72, s * 0.4, 6); c.fill();
+  c.font = fnt(800, Math.max(12, s * 0.09)); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; if (run && !ready) c.fillText('Đang khởi động…', sx, sy - s * 0.04); if (ready) { c.font = EMO(s * 0.16); c.fillText(on ? '😊' : '💾', sx, sy - s * 0.04); }
+  c.fillStyle = run ? '#76ff03' : '#555'; c.beginPath(); c.arc(P.x + P.w * 0.8, P.y + P.h * 0.52 + s * 0.2, Math.max(4, s * 0.03), 0, TAU); c.fill();
+  c.font = fnt(800, land ? 17 : 15); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(on ? '⚡ Bật máy' : '🌙 Tắt máy', P.x + 12, P.y + 10); if (stage >= 1) { c.font = EMO(22); c.fillText('🔌', P.x + 12, P.y + P.h - 36); } }
+function orderBtns(c, st) { S.btns.forEach(b => { const placed = b.i < st.k; const it = st.it[b.i]; optBtn(c, b, (placed ? `${b.i + 1}. ` : '') + it[0] + ' ' + it[1], placed ? '#c8e6c9' : CREAM); }); }
+
+/* ---- ngồi đúng tư thế ---- */
+const POSEK = ['back', 'near', 'mon', 'feet', 'lamp'];
+const POSEW = { back: ['Lưng cong gù dễ bị đau lưng, cong vẹo cột sống. Hãy ngồi thẳng lưng, tựa vào ghế.', 'Lưng đã thẳng, tựa vào ghế rồi. Chỗ này đúng.'], near: ['Mắt quá gần màn hình dễ bị cận thị. Ngồi cách màn hình khoảng một sải tay.', 'Mắt đã cách màn hình khoảng một sải tay. Chỗ này đúng.'], mon: ['Màn hình đặt quá cao phải ngửa cổ, rất mỏi. Màn hình nên ngang tầm mắt.', 'Màn hình đã ngang tầm mắt. Chỗ này đúng.'], feet: ['Chân lơ lửng dễ mỏi. Hai bàn chân phải chạm sàn hoặc đặt lên ghế kê chân.', 'Hai chân đã chạm sàn. Chỗ này đúng.'], lamp: ['Phòng tối mà màn hình sáng làm mỏi mắt. Hãy bật đèn cho phòng đủ sáng.', 'Phòng đã đủ sáng. Chỗ này đúng.'] };
+function poseInit(st) { const b = shuffle(POSEK, S.R).slice(0, 3); st.st = {}; POSEK.forEach(k => st.st[k] = b.includes(k) ? 1 : 0); st.fixed = new Set(); }
+function poseLay(st) { const A = S.A; const s = Math.min((A.w - 16) / 1.14, A.h * 0.92); S.pg = { s, ox: A.x + (A.w - 1.14 * s) / 2 - 0.17 * s, oy: A.y + (A.h - s) / 2 + 10 }; }
+function poseGeo(st) { const { s, ox, oy } = S.pg, P = (x, y) => [ox + x * s, oy + y * s], fw = st.st.near ? 0.24 : 0, hb = st.st.back;
+  const hip = [0.36 + fw, 0.62], sh = hb ? [0.5 + fw, 0.4] : [0.37 + fw, 0.36], hd = hb ? [0.6 + fw, 0.33] : [0.4 + fw, 0.26], monY = st.st.mon ? 0.16 : 0.36;
+  return { P, fw, hip, sh, hd, monY, hot: { back: [(hip[0] + sh[0]) / 2, (hip[1] + sh[1]) / 2], near: [(hd[0] + 1.06) / 2, (hd[1] + monY) / 2], mon: [1.08, monY], feet: [0.6 + fw, st.st.feet ? 0.8 : 0.88], lamp: [0.62, 0.07] } }; }
+function poseDown(st, x, y) { const G = poseGeo(st), s = S.pg.s; let best = null, bd = 1e9; for (const k of POSEK) { const [hx, hy] = G.P(...G.hot[k]), d = Math.hypot(x - hx, y - hy); if (d < s * 0.11 && d < bd) { bd = d; best = k; } } if (!best) return;
+  if (st.st[best]) { st.st[best] = 0; st.fixed.add(best); sfx.snap(); kitGood(); toast('✔ ' + POSEW[best][0], 4500); if (POSEK.every(k => !st.st[k])) seqGood('Bây giờ bạn ấy ngồi đúng rồi: lưng thẳng, mắt cách màn hình một sải tay, màn hình ngang tầm mắt, chân chạm sàn, phòng đủ sáng.', 3.2); }
+  else if (!st.bad.has(best) && !st.fixed.has(best)) { st.bad.add(best); seqBad(POSEW[best][1] + ' Tìm chỗ sai khác nhé.'); } }
+function poseDraw(c, st, t) { const A = S.A, G = poseGeo(st), { P } = G, s = S.pg.s, lw = Math.max(3, s * 0.018); const line = (a, b, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(...P(...a)); c.lineTo(...P(...b)); c.stroke(); };
+  stk(c, A.x, A.y, A.w, A.h, 16, st.st.lamp ? '#9fa8da' : '#e1f5fe'); c.save(); roundRect(c, A.x, A.y, A.w, A.h, 16); c.clip();
+  c.fillStyle = st.st.lamp ? '#7986cb' : '#ffcc80'; c.fillRect(A.x, P(0, 0.92)[1], A.w, A.h); line([-0.2, 0.92], [1.6, 0.92], INK, 3); c.fillStyle = st.st.lamp ? '#5c6bc0' : '#f48fb1'; c.beginPath(); c.ellipse(...P(0.45 + G.fw, 0.97), s * 0.42, s * 0.04, 0, 0, TAU); c.fill(); { const [wx, wy] = P(0.22, 0.03), ww = s * 0.26, wh = s * 0.2; c.fillStyle = st.st.lamp ? '#1a237e' : '#81d4fa'; c.fillRect(wx, wy, ww, wh); c.font = EMO(wh * 0.45); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#000'; c.fillText(st.st.lamp ? '🌙' : '☀️', wx + ww * 0.3, wy + wh * 0.45); if (!st.st.lamp) { c.fillStyle = '#fff'; c.beginPath(); c.arc(wx + ww * 0.7, wy + wh * 0.6, wh * 0.12, 0, TAU); c.arc(wx + ww * 0.8, wy + wh * 0.55, wh * 0.15, 0, TAU); c.fill(); } c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(wx, wy, ww, wh); c.lineWidth = 2.5; c.beginPath(); c.moveTo(wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh); c.moveTo(wx, wy + wh / 2); c.lineTo(wx + ww, wy + wh / 2); c.stroke(); }
+  line([0.62, 0], [0.62, 0.04], INK, 3); c.fillStyle = st.st.lamp ? '#78909c' : '#ffeb3b'; c.beginPath(); c.arc(...P(0.62, 0.07), s * 0.04, 0, TAU); c.fill(); c.strokeStyle = INK; c.lineWidth = 2.5; c.stroke(); if (!st.st.lamp) { c.fillStyle = 'rgba(255,235,59,.18)'; c.beginPath(); c.moveTo(...P(0.58, 0.09)); c.lineTo(...P(0.3, 0.9)); c.lineTo(...P(1.0, 0.9)); c.lineTo(...P(0.66, 0.09)); c.fill(); }
+  c.fillStyle = '#a1887f'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.rect(...P(0.78, 0.55), s * 0.5, s * 0.035); c.fill(); c.stroke(); line([0.82, 0.585], [0.82, 0.92], '#6d4c41', lw * 1.4); line([1.24, 0.585], [1.24, 0.92], '#6d4c41', lw * 1.4);
+  if (st.st.mon) { c.fillStyle = '#8d6e63'; for (let i = 0; i < 3; i++) { c.beginPath(); c.rect(...P(1.0, 0.5 - i * 0.065), s * 0.17, s * 0.06); c.fill(); c.stroke(); } }
+  const my = G.monY, base = st.st.mon ? 0.305 : 0.55; line([1.08, my + 0.1], [1.08, base], '#455a64', lw); c.fillStyle = '#263238'; c.beginPath(); c.rect(...P(1.04, my - 0.11), s * 0.05, s * 0.22); c.fill(); c.stroke(); c.fillStyle = '#4fc3f7'; c.beginPath(); c.rect(...P(1.035, my - 0.1), s * 0.012, s * 0.2); c.fill();
+  c.fillStyle = '#eceff1'; c.beginPath(); c.rect(...P(0.84, 0.535), s * 0.12, s * 0.016); c.fill(); c.stroke();
+  const fw = G.fw, seat = st.st.feet ? 0.6 : 0.64; c.fillStyle = '#ef6c00'; c.beginPath(); c.rect(...P(0.2 + fw, seat), s * 0.28, s * 0.04); c.fill(); c.stroke(); c.beginPath(); c.rect(...P(0.2 + fw, 0.3), s * 0.04, s * (seat - 0.3)); c.fill(); c.stroke(); line([0.24 + fw, seat + 0.04], [0.24 + fw, 0.92], '#5d4037', lw); line([0.45 + fw, seat + 0.04], [0.45 + fw, 0.92], '#5d4037', lw);
+  const knee = [0.56 + fw, seat - 0.01], foot = st.st.feet ? [0.6 + fw, 0.8] : [0.62 + fw, 0.9]; line(G.hip, knee, '#1565c0', s * 0.05); line(knee, foot, '#1565c0', s * 0.045); line([foot[0] - 0.01, foot[1] + 0.01], [foot[0] + 0.05, foot[1] + 0.01], INK, s * 0.03);
+  line(G.hip, G.sh, '#e53935', s * 0.075); line(G.sh, [0.86, 0.53], '#ffcc80', s * 0.035); c.fillStyle = '#ffcc80'; c.beginPath(); c.arc(...P(...G.hd), s * 0.065, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#4e342e'; c.beginPath(); c.arc(...P(G.hd[0] - 0.01, G.hd[1] - 0.025), s * 0.06, Math.PI, TAU); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(...P(G.hd[0] + 0.04, G.hd[1]), s * 0.008, 0, TAU); c.fill();
+  c.setLineDash([6, 6]); line([G.hd[0] + 0.05, G.hd[1]], [1.035, my], 'rgba(30,136,229,.7)', 2.5); c.setLineDash([]); c.restore();
+  for (const k of st.fixed) { const [hx, hy] = P(...G.hot[k]); c.fillStyle = '#2e7d32'; c.beginPath(); c.arc(hx, hy, 14, 0, TAU); c.fill(); c.fillStyle = '#fff'; c.font = fnt(800, 16); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✔', hx, hy + 1); }
+  for (const k of st.bad) { const [hx, hy] = P(...G.hot[k]); c.strokeStyle = '#2e7d32'; c.lineWidth = 3; c.beginPath(); c.arc(hx, hy, 14, 0, TAU); c.stroke(); }
+  c.font = fnt(800, land ? 17 : 15); c.fillStyle = st.st.lamp ? '#fff' : INK; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(`Còn ${POSEK.filter(k => st.st[k]).length} chỗ sai`, A.x + 12, A.y + 10); }
+
+/* ---- bàn phím: đặt tay và ngón gõ phím ---- */
+function kbLay(R) { const rows = ['qwertyuiop', 'asdfghjkl;', 'zxcvbnm'], kw = R.w / 10.6, kh = Math.min(kw * 0.95, R.h / 4.4), keys = []; rows.forEach((row, r) => [...row].forEach((ch, i) => keys.push({ ch, x: R.x + kw * 0.1 + r * kw * 0.35 + i * kw, y: R.y + r * kh * 1.06, w: kw * 0.92, h: kh * 0.94 }))); keys.push({ ch: ' ', x: R.x + kw * 2.6, y: R.y + 3 * kh * 1.06, w: kw * 5, h: kh * 0.94 }); return keys; }
+function kbDraw(c, keys, colorOf, mark) { for (const k of keys) { const col = colorOf(k.ch); stk(c, k.x, k.y, k.w, k.h, 8, col, 3); c.fillStyle = INK; c.font = fnt(800, Math.max(13, k.h * 0.42)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(k.ch === ' ' ? 'phím cách' : k.ch.toUpperCase(), k.x + k.w / 2, k.y + k.h / 2); if (k.ch === 'f' || k.ch === 'j') { c.fillStyle = INK; c.fillRect(k.x + k.w / 2 - 6, k.y + k.h * 0.78, 12, 3); } if (mark) mark(c, k); } }
+function homeInit(st) { st.k = 0; st.put = {}; }
+function homeLay(st) { const A = S.A, kh = land ? Math.min(A.h * 0.7, (A.w * 0.8) / 2.6) : Math.min(A.h * 0.45, A.w / 2.6), kw = Math.min(A.w, kh * 2.6); S.kb = { x: A.x + (A.w - kw) / 2, y: A.y + (A.h - kh) / 2 + (land ? 20 : 30), w: kw, h: kh }; S.keys = kbLay(S.kb); }
+function homeTap(st, ch) { if (st.done || st.k >= HOMEK.length) return; const H0 = HOMEK[st.k]; if (ch === H0[1]) { st.put[ch] = st.k; st.k++; sfx.snap(); kitGood(); if (st.k >= HOMEK.length) seqGood('Đây là hàng phím cơ sở: A S D F và J K L. Hai ngón cái đặt trên phím cách. Gõ xong phím nào thì đưa ngón tay về hàng này.', 3.4); else toast('✔ ' + H0[2], 2600); } else seqBad(st.mm >= 1 ? `${H0[0]} đặt trên phím ${H0[1] === ' ' ? 'cách' : H0[1].toUpperCase()}. ${H0[2]}` : 'Chưa đúng. Nhớ: hai ngón trỏ đặt trên hai phím có gờ nổi.'); }
+function homeDraw(c, st) { const A = S.A; stk(c, A.x, A.y, A.w, A.h, 16, '#fff9c4'); para(c, 'Hàng phím cơ sở là hàng giữa. Đặt tay ở đây trước khi gõ.', A.x + 14, A.y + 12, A.w - 28, land ? 17 : 15, INK);
+  kbDraw(c, S.keys, ch => st.put[ch] != null ? FCOL[ch === ' ' ? 3 : FM[ch]] : CREAM, (c, k) => { if (st.put[k.ch] != null) { c.font = EMO(Math.max(12, k.h * 0.32)); c.textAlign = 'center'; c.fillText('👆', k.x + k.w / 2, k.y - 4); } }); }
+function fingerInit(st) { st.qi = 0; }
+function fingerLay(st) { const A = S.A, bh = land ? 50 : 60, g = 8, cols = land ? 8 : 4, rows = 8 / cols, kbH = A.h - rows * bh - (rows - 1) * g - 40, kh = Math.min(kbH, A.w / 2.6), kw = Math.min(A.w, kh * 2.6), gh = kh + 28 + rows * bh + (rows - 1) * g, gy = A.y + Math.max(8, (A.h - gh) / 2); S.kb = { x: A.x + (A.w - kw) / 2, y: gy, w: kw, h: kh }; S.keys = kbLay(S.kb);
+  const bw = (A.w - g * (cols - 1)) / cols, y0 = gy + kh + 28; const order = [0, 1, 2, 3, 4, 5, 6, 7]; order.forEach((f, j) => { const col = j % cols, row = (j / cols) | 0; S.btns.push({ i: f, x: A.x + col * (bw + g), y: y0 + row * (bh + g), w: bw, h: bh }); }); }
+function fingerDown(st, x, y) { const b = S.btns.find(b => inR(b, x, y)); if (!b) return; const ch = st.keys[st.qi]; if (FM[ch] === b.i) { st.qi++; sfx.snap(); kitGood(); if (st.qi >= st.keys.length) seqGood('Mỗi ngón tay phụ trách một nhóm phím cùng màu. Gõ đúng ngón sẽ gõ nhanh hơn.', 2.8); else toast(`✔ Phím ${ch.toUpperCase()}: ngón ${FNAME[b.i].toLowerCase()}.`, 2200); } else seqBad(`Phím ${ch.toUpperCase()} cùng màu với ngón ${FNAME[FM[ch]].toLowerCase()}. Nhìn màu của phím nhé.`); }
+function fingerDraw(c, st, t) { const ch = st.keys[Math.min(st.qi, st.keys.length - 1)]; kbDraw(c, S.keys, k => k === ' ' ? '#e0e0e0' : FCOL[FM[k]], (c, k) => { if (k.ch === ch && !st.done) { c.strokeStyle = '#d50000'; c.lineWidth = 4 + Math.sin(t * 6) * 1.5; roundRect(c, k.x - 4, k.y - 4, k.w + 8, k.h + 8, 10); c.stroke(); } }); S.btns.forEach(b => optBtn(c, b, FNAME[b.i], FCOL[b.i])); }
+
+/* ---- dùng chuột ---- */
+function mouseLay(st) { const A = S.A; if (land) { const mw = A.w * 0.66; S.M = { x: A.x + 14, y: A.y + 14, w: mw - 28, h: Math.min(A.h - 60, (mw - 28) * 0.62) }; S.MS = { x: A.x + mw + (A.w - mw) / 2, y: A.y + A.h * 0.45, s: Math.min((A.w - mw) * 0.6, A.h * 0.55) }; }
+  else { const mh = Math.min(A.h * 0.6, (A.w - 28) * 0.75); S.M = { x: A.x + 14, y: A.y + 14, w: A.w - 28, h: mh }; S.MS = { x: A.x + A.w / 2, y: S.M.y + mh + 40 + (A.h - mh - 50) / 2, s: Math.min(A.h - mh - 70, A.w * 0.4) }; }
+  const M = S.M, is = Math.min(M.w, M.h) * 0.17; S.ic = { folder: { x: M.x + M.w * 0.18, y: M.y + M.h * 0.3, r: is * 0.6, e: '📁', n: 'Ảnh' }, draft: { x: M.x + M.w * 0.18, y: M.y + M.h * 0.72, r: is * 0.6, e: '📄', n: 'Bản nháp' }, star: { x: M.x + M.w * 0.58, y: M.y + M.h * 0.32, r: is * 0.6, e: '⭐', n: 'Ngôi sao' }, trash: { x: M.x + M.w * 0.82, y: M.y + M.h * 0.72, r: is * 0.6, e: '🗑️', n: 'Thùng rác' } }; S.is = is;
+  const ms = S.MS.s, mx = S.MS.x - ms * 0.35, my = S.MS.y - ms * 0.5; S.mb = { l: { x: mx, y: my, w: ms * 0.35, h: ms * 0.42 }, r: { x: mx + ms * 0.35, y: my, w: ms * 0.35, h: ms * 0.42 }, body: { x: mx, y: my, w: ms * 0.7, h: ms } }; st.hv = 0; }
+function iconAt(x, y) { for (const k in S.ic) { const o = S.ic[k]; if (k === 'draft' && (S.desk.trash || (S.dr && S.dr.k === k))) continue; if (Math.hypot(x - o.x, y - o.y) < o.r * 1.3) return k; } return null; }
+function mouseDown(st, x, y) { if (st.done) return; const k = iconAt(x, y);
+  if (st.k === 'right') { if (inR(S.mb.r, x, y)) { S.desk.menu = 1; seqGood('Nháy chuột phải (bấm nút phải) để mở bảng chọn thêm như Mở, Đổi tên, Xoá.'); } else if (inR(S.mb.l, x, y)) seqBad('Nút trái dùng để nháy chọn và nháy đúp. Bảng chọn thêm mở bằng nút còn lại.'); return; }
+  if (st.k === 'hover') { if (k === 'star') seqGood('Di chuột là đưa mũi tên trên màn hình tới chỗ mình muốn.'); return; }
+  if (st.k === 'click') { if (k === 'trash') { S.desk.sel = 'trash'; seqGood('Nháy chuột là bấm nút trái một lần để chọn một thứ.'); } else if (k) seqBad(`Đó là ${S.ic[k].n}. Hãy nháy vào Thùng rác.`); return; }
+  if (st.k === 'dbl') { if (k === 'folder') { const now = performance.now(); S.desk.sel = 'folder'; if (st.lt && now - st.lt < 700) { S.desk.open = 1; seqGood('Nháy đúp là bấm nút trái hai lần thật nhanh để mở thư mục.'); } else { st.lt = now; st.wn = 0.8; } } else if (k) seqBad(`Đó là ${S.ic[k].n}. Hãy nháy đúp vào thư mục Ảnh.`); return; }
+  if (st.k === 'drag') { if (k === 'draft') { const o = S.ic.draft; S.dr = { k, x: o.x, y: o.y, dx: x - o.x, dy: y - o.y }; } else if (k) toast('💡 Giữ vào tệp Bản nháp rồi kéo đi nhé.', 2500); } }
+function mouseMove(st, x, y) { if (S.dr) { S.dr.x = x - S.dr.dx; S.dr.y = y - S.dr.dy; } }
+function mouseUp(st, x, y) { if (!S.dr) return; const d = S.dr; S.dr = null; const T = S.ic.trash; if (Math.hypot(d.x - T.x, d.y - T.y) < T.r * 1.6) { S.desk.trash = 1; seqGood('Kéo thả là giữ nút trái, kéo đồ vật đi rồi thả ra. Tệp đã vào thùng rác.'); } else if (Math.hypot(d.x - S.ic.folder.x, d.y - S.ic.folder.y) < S.ic.folder.r * 1.6) seqBad('Đó là thư mục Ảnh. Kéo tệp Bản nháp vào Thùng rác nhé.'); }
+function mouseUpdate(st, dt) { if (st.k === 'hover' && !st.done) { const o = S.ic.star; if (Math.hypot(ptr.x - o.x, ptr.y - o.y) < o.r * 1.2) { st.hv += dt; if (st.hv > 0.4) seqGood('Di chuột là đưa mũi tên trên màn hình tới chỗ mình muốn.'); } else st.hv = 0; } if (st.wn) { st.wn -= dt; if (st.wn <= 0 && !st.done) { st.wn = 0; toast('💡 Mới bấm một lần thôi. Nháy đúp là bấm hai lần thật nhanh nhé!', 2600); } } }
+function mouseDraw(c, st, t) { const A = S.A, M = S.M; stk(c, A.x, A.y, A.w, A.h, 16, '#fce4ec'); monitorFrame(c, M); const g = c.createLinearGradient(0, M.y, 0, M.y + M.h); g.addColorStop(0, '#4fc3f7'); g.addColorStop(1, '#0288d1'); c.fillStyle = g; c.fillRect(M.x, M.y, M.w, M.h);
+  for (const k in S.ic) { const o = S.ic[k]; if (k === 'draft' && S.desk.trash) continue; let x = o.x, y = o.y; if (S.dr && S.dr.k === k) { x = S.dr.x; y = S.dr.y; } if (S.desk.sel === k) { c.fillStyle = 'rgba(255,255,255,.35)'; roundRect(c, x - o.r * 1.1, y - o.r * 1.1, o.r * 2.2, o.r * 2.9, 8); c.fill(); }
+    c.font = EMO(o.r * 1.5); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText(k === 'trash' && S.desk.trash ? '🗑️' : o.e, x, y); if (k === 'trash' && S.desk.trash) { c.font = EMO(o.r * 0.6); c.fillText('📄', x + o.r * 0.6, y - o.r * 0.6); } c.font = fnt(800, Math.max(12, o.r * 0.42)); c.fillStyle = '#fff'; c.fillText(o.n, x, y + o.r * 1.25); }
+  if (S.desk.open) { const wx = M.x + M.w * 0.3, wy = M.y + M.h * 0.08, ww = M.w * 0.42, wh = M.h * 0.5; stk(c, wx, wy, ww, wh, 8, '#fff', 3); c.fillStyle = '#1565c0'; c.fillRect(wx + 1, wy + 1, ww - 2, 22); c.fillStyle = '#fff'; c.font = fnt(800, 13); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('📁 Ảnh', wx + 8, wy + 12); c.font = EMO(Math.min(ww / 4.5, wh * 0.4)); c.textAlign = 'center'; ['🐱', '🏖️', '🌸'].forEach((e, i) => c.fillText(e, wx + ww * (0.2 + i * 0.3), wy + wh * 0.6)); }
+  if (S.desk.menu) { const o = S.ic.folder, mx = o.x + o.r, my = o.y; stk(c, mx, my, 110, 92, 6, '#fff', 3); c.font = fnt(800, 14); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'middle'; ['Mở', 'Đổi tên', 'Xoá'].forEach((s, i) => c.fillText(s, mx + 12, my + 18 + i * 28)); }
+  if (st.k !== 'right' && (st.k !== 'drag' || S.dr || true)) { const hx = st.k === 'hover' ? ptr.x : null; if (hx != null && inR(M, ptr.x, ptr.y)) { c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(ptr.x, ptr.y); c.lineTo(ptr.x, ptr.y + 22); c.lineTo(ptr.x + 6, ptr.y + 16); c.lineTo(ptr.x + 15, ptr.y + 16); c.closePath(); c.fill(); c.stroke(); } }
+  const B = S.mb; stk(c, B.body.x, B.body.y, B.body.w, B.body.h, B.body.w * 0.45, '#ffffff', 4); const hl = st.k === 'right' ? null : 'l'; for (const s of ['l', 'r']) { const r = B[s], on = hl === s || (st.k === 'right' && inR(r, ptr.x, ptr.y)); c.fillStyle = on ? '#ffd54f' : '#b3e5fc'; roundRect(c, r.x + 4, r.y + 4, r.w - 8, r.h - 8, 8); c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); }
+  c.fillStyle = INK; c.font = fnt(800, 14); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText('Nút trái', B.l.x + B.l.w / 2 - 6, B.body.y + B.body.h + 8); c.fillText('Nút phải', B.r.x + B.r.w / 2 + 6, B.body.y + B.body.h + 8); c.fillRect(B.body.x + B.body.w / 2 - 4, B.body.y + 10, 8, B.l.h * 0.5); }
+
+/* ---- làm bài trình chiếu ---- */
+const TOOLS = [['bg', '🎨 Đổi nền', 'Nút 🎨 Đổi nền dùng để đổi màu nền trang chiếu.'], ['img', '🖼️ Chèn hình', 'Nút 🖼️ Chèn hình dùng để thêm hình ảnh.'], ['new', '➕ Trang mới', 'Nút ➕ Trang mới dùng để thêm một trang chiếu.'], ['play', '▶ Trình chiếu', 'Nút ▶ Trình chiếu dùng để xem bài trên cả màn hình.']];
+const SL_TITLES = () => ['Giới thiệu về em', `Em là ${prof.name || 'học sinh lớp 3'}`, 'Bạn nhỏ yêu máy tính'];
+const SL_BG = ['#fff59d', '#b3e5fc', '#c8e6c9', '#f8bbd0', '#d1c4e9'], SL_IMG = ['🐱', '⚽', '🎨', '🎵', '📚'];
+function slideInit(st) { st.sg = 0; S.sl = { pages: [{ bg: '#ffffff', title: '', img: '' }], cur: 0, show: null }; }
+function slideLay(st) { const A = S.A, g = 10; let tb;
+  if (land) { const mw = A.w * 0.64; S.M = { x: A.x + 14, y: A.y + 14, w: mw - 28, h: Math.min(A.h - 40, (mw - 28) * 0.6) }; tb = { x: A.x + mw + 6, y: A.y, w: A.w - mw - 6 }; TOOLS.forEach((T, i) => S.btns.push({ tool: T[0], i, x: tb.x, y: tb.y + i * 58, w: tb.w, h: 50 })); S.chipY = tb.y + 4 * 58 + 8; S.chipX = tb.x; S.chipW = tb.w; }
+  else { const mh = Math.min(A.h * 0.46, (A.w - 28) * 0.62); S.M = { x: A.x + 14, y: A.y + 14, w: A.w - 28, h: mh }; const y0 = S.M.y + mh + 34, bw = (A.w - g) / 2; TOOLS.forEach((T, i) => S.btns.push({ tool: T[0], i, x: A.x + (i % 2) * (bw + g), y: y0 + ((i / 2) | 0) * 58, w: bw, h: 50 })); S.chipY = y0 + 2 * 58 + 6; S.chipX = A.x; S.chipW = A.w; }
+  const M = S.M, th = M.w * 0.18; S.slR = { x: M.x + th + 10, y: M.y + 10, w: M.w - th - 20, h: M.h - 20 }; const R = S.slR; S.titleR = { x: R.x + R.w * 0.08, y: R.y + R.h * 0.1, w: R.w * 0.84, h: R.h * 0.24 }; slideChips(st); }
+function slideChips(st) { S.chips = []; const list = st.sg === 1 ? SL_TITLES() : st.sg === 3 ? SL_BG : st.sg === 5 ? SL_IMG : null; if (!list) return; const n = list.length, g = 8, small = st.sg !== 1, cols = small ? n : (land ? 1 : 1), cw = small ? (S.chipW - g * (n - 1)) / n : S.chipW, ch = small ? 48 : 44;
+  list.forEach((v, i) => S.chips.push({ v, i, x: S.chipX + (small ? i * (cw + g) : 0), y: S.chipY + (small ? 0 : i * (ch + 6)), w: cw, h: ch })); }
+function slideDown(st, x, y) { if (st.done || st.sg >= 8) return; const P = S.sl.pages[S.sl.cur]; const ch = S.chips.find(b => inR(b, x, y));
+  if (ch) { sfx.snap(); if (st.sg === 1) P.title = ch.v; else if (st.sg === 3) S.sl.pages.forEach(p => p.bg = ch.v); else if (st.sg === 5) P.img = ch.v; st.sg++; slideChips(st); return; }
+  if ([1, 3, 5].includes(st.sg)) { if (S.btns.find(b => inR(b, x, y)) || inR(S.titleR, x, y)) toast('💡 Chọn một mục ở hàng phía dưới nhé.', 2500); return; }
+  if (st.sg === 0) { if (inR(S.titleR, x, y)) { st.sg = 1; sfx.snap(); slideChips(st); return; } const b = S.btns.find(b => inR(b, x, y)); if (b) seqBad(TOOLS.find(T => T[0] === b.tool)[2] + ' Bây giờ hãy bấm vào ô tiêu đề trên trang chiếu.'); return; }
+  const need = { 2: 'bg', 4: 'img', 6: 'new', 7: 'play' }[st.sg], b = S.btns.find(b => inR(b, x, y)); if (!b) return;
+  if (b.tool !== need) return seqBad(TOOLS.find(T => T[0] === b.tool)[2] + ' ' + seqPrompt(st));
+  sfx.snap(); if (need === 'new') { S.sl.pages.push({ bg: P.bg, title: 'Cảm ơn đã xem!', img: '👋' }); S.sl.cur = 1; st.sg = 7; } else if (need === 'play') { st.sg = 8; S.sl.show = { t: 0 }; } else { st.sg++; } slideChips(st); }
+function slideUpdate(st, dt) { const sh = S.sl.show; if (sh && !st.done) { sh.t += dt; if (sh.t > S.sl.pages.length * 1.8 + 0.4) seqGood('Em đã làm xong bài trình chiếu: có tiêu đề, màu nền, hình ảnh và hai trang chiếu.', 2.6); } }
+function drawSlidePage(c, p, R, ph) { c.fillStyle = p.bg; c.fillRect(R.x, R.y, R.w, R.h); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1.5; c.strokeRect(R.x, R.y, R.w, R.h);
+  if (p.title) { c.fillStyle = INK; c.font = fnt(800, Math.max(12, R.h * 0.11)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.title, R.x + R.w / 2, R.y + R.h * 0.22, R.w - 16); } else if (ph) { const T = S.titleR; c.setLineDash([6, 5]); c.strokeStyle = '#607d8b'; c.lineWidth = 2; c.strokeRect(T.x, T.y, T.w, T.h); c.setLineDash([]); c.fillStyle = '#607d8b'; c.font = fnt(700, Math.max(12, T.h * 0.3)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Bấm để thêm tiêu đề', T.x + T.w / 2, T.y + T.h / 2, T.w - 10); }
+  if (p.img) { c.font = EMO(R.h * 0.4); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText(p.img, R.x + R.w / 2, R.y + R.h * 0.64); } }
+function slideDraw(c, st, t) { const A = S.A, M = S.M, sl = S.sl; stk(c, A.x, A.y, A.w, A.h, 16, '#ede7f6'); monitorFrame(c, M); c.fillStyle = '#eceff1'; c.fillRect(M.x, M.y, M.w, M.h);
+  if (sl.show) { const i = Math.min(sl.pages.length - 1, Math.floor(sl.show.t / 1.8)); drawSlidePage(c, sl.pages[i], M, false); c.fillStyle = 'rgba(0,0,0,.5)'; c.font = fnt(800, 13); c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText(`Trang ${i + 1}/${sl.pages.length}`, M.x + M.w - 8, M.y + M.h - 6); }
+  else { const th = M.w * 0.18; c.fillStyle = '#cfd8dc'; c.fillRect(M.x, M.y, th, M.h); sl.pages.forEach((p, i) => { const r = { x: M.x + 6, y: M.y + 8 + i * (th * 0.62 + 8), w: th - 12, h: th * 0.56 }; c.fillStyle = p.bg; c.fillRect(r.x, r.y, r.w, r.h); c.strokeStyle = i === sl.cur ? '#ff6f00' : INK; c.lineWidth = i === sl.cur ? 3 : 1.5; c.strokeRect(r.x, r.y, r.w, r.h); if (p.img) { c.font = EMO(r.h * 0.5); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.img, r.x + r.w / 2, r.y + r.h * 0.6); } });
+    drawSlidePage(c, sl.pages[sl.cur], S.slR, true); if (st.sg === 0) { const T = S.titleR; c.strokeStyle = '#ff6f00'; c.lineWidth = 3 + Math.sin(t * 6); c.strokeRect(T.x - 3, T.y - 3, T.w + 6, T.h + 6); } }
+  const need = { 2: 'bg', 4: 'img', 6: 'new', 7: 'play' }[st.sg]; S.btns.forEach(b => optBtn(c, b, TOOLS.find(T => T[0] === b.tool)[1], b.tool === need ? '#ffe082' : CREAM));
+  S.chips.forEach(ch => { if (st.sg === 3) { stk(c, ch.x, ch.y, ch.w, ch.h, 12, ch.v, 3); } else if (st.sg === 5) { stk(c, ch.x, ch.y, ch.w, ch.h, 12, CREAM, 3); c.font = EMO(ch.h * 0.6); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText(ch.v, ch.x + ch.w / 2, ch.y + ch.h / 2); } else optBtn(c, ch, ch.v, '#fff8e1'); }); }
+
+/* ---- lệnh nếu… thì… cho rùa ---- */
+function mazeInit(st) { const Z = MAZES[st.m]; st.r1 = 0; st.r2 = 0; st.grid = Z.map; st.stars = []; Z.map.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'S') st.s0 = [x, y]; if (ch === 'G') st.g = [x, y]; if (ch === '*') st.stars.push([x, y]); })); mazeReset(st); }
+function mazeReset(st) { st.tu = { x: st.s0[0], y: st.s0[1], d: MAZES[st.m].d }; st.got = new Set(); st.run = null; st.trail = []; }
+function mazeLay(st) { const A = S.A, Z = MAZES[st.m], rows = Z.map.length, cols = Z.map[0].length, n = Z.n, ch = 60, g = 10;
+  let GR; if (land) { GR = { x: A.x, y: A.y, w: A.w * 0.55, h: A.h }; const rx = A.x + A.w * 0.55 + 12, rw = A.w * 0.45 - 12; for (let i = 0; i < n; i++) S.btns.push({ rule: i, x: rx, y: A.y + 20 + i * (ch + g), w: rw, h: ch }); S.btns.push({ run: 1, x: rx, y: A.y + 20 + n * (ch + g) + 10, w: rw, h: 56 }); }
+  else { const below = n * (ch + g) + 96; GR = { x: A.x, y: A.y, w: A.w, h: A.h - below - 8 }; for (let i = 0; i < n; i++) S.btns.push({ rule: i, x: A.x, y: A.y + A.h - below + i * (ch + g), w: A.w, h: ch }); S.btns.push({ run: 1, x: A.x, y: A.y + A.h - 56, w: A.w, h: 56 }); }
+  const cs = Math.min(GR.w / cols, GR.h / rows); S.mz = { cs, x: GR.x + (GR.w - cs * cols) / 2, y: GR.y + (GR.h - cs * rows) / 2 }; }
+function mazeDown(st, x, y) { if (st.done || st.run) return; const b = S.btns.find(b => inR(b, x, y)); if (!b) return; sfx.tick(); if (b.rule === 0) st.r1 = (st.r1 + 1) % R1.length; else if (b.rule === 1) st.r2 = (st.r2 + 1) % R2.length; else if (b.run) { mazeReset(st); st.run = { t: 0, steps: 0, turns: 0 }; } }
+const mzWall = (st, x, y) => !st.grid[y] || st.grid[y][x] === '#' || st.grid[y][x] === undefined;
+function mzFail(st, msg) { st.run = null; const Z = MAZES[st.m]; seqBad(msg + (st.m >= 0 && seqStep().mm >= 1 ? ` Gợi ý: nếu phía trước là tường thì ${Z.d === 1 ? 'rẽ phải' : 'rẽ trái'}${Z.n > 1 ? ', nếu gặp ngôi sao thì nhặt sao' : ''}.` : '')); setTimeout(() => { if (!st.done) mazeReset(st); }, 900); }
+function mzTick(st) { const R = st.run, T = st.tu, Z = MAZES[st.m]; R.steps++; if (R.steps > 70) return mzFail(st, 'Rùa đi vòng mãi mà không về tới nhà.');
+  const key = T.x + ',' + T.y; if (st.stars.some(s => s[0] === T.x && s[1] === T.y) && !st.got.has(key)) { if (Z.n > 1 && st.r2 === 2) { st.got.add(key); sfx.coin(); } else if (Z.n > 1 && st.r2 === 0) return mzFail(st, 'Rùa gặp ngôi sao thì dừng lại luôn, chưa về được nhà.'); }
+  const [dx, dy] = DIRS[T.d]; if (mzWall(st, T.x + dx, T.y + dy)) { R.turns++; if (R.turns > 3) return mzFail(st, 'Rùa quay mãi tại chỗ.'); if (st.r1 === 0) return mzFail(st, 'Gặp tường thì rùa dừng lại, chưa về tới nhà.'); T.d = (T.d + (st.r1 === 2 ? 1 : 3)) % 4; return; }
+  R.turns = 0; st.trail.push([T.x, T.y]); T.x += dx; T.y += dy; if (T.x === st.g[0] && T.y === st.g[1]) { st.run = null; if (st.stars.length && st.got.size < st.stars.length) return mzFail(st, 'Rùa về nhà rồi nhưng chưa nhặt ngôi sao nào. Lệnh “nếu gặp ngôi sao” phải là nhặt sao.'); seqGood(Z.n > 1 ? 'Hai lệnh nếu… thì… giúp rùa nhặt hết sao và về nhà!' : `Đúng rồi! Nếu phía trước là tường thì ${st.r1 === 2 ? 'rẽ phải' : 'rẽ trái'}, còn không thì đi thẳng.`, 2.6); } }
+function mazeUpdate(st, dt) { if (!st.run) return; st.run.t += dt; if (st.run.t > 0.32) { st.run.t = 0; mzTick(st); } }
+function mazeDraw(c, st, t) { const Z = MAZES[st.m], { cs, x: gx, y: gy } = S.mz; Z.map.forEach((row, y) => [...row].forEach((ch, x) => { const px = gx + x * cs, py = gy + y * cs; if (ch === '#') { c.fillStyle = '#ff8a65'; c.fillRect(px, py, cs, cs); c.strokeStyle = '#d84315'; c.lineWidth = 2; c.strokeRect(px + 1, py + 1, cs - 2, cs - 2); } else { c.fillStyle = '#aed581'; c.fillRect(px, py, cs, cs); c.strokeStyle = 'rgba(0,0,0,.1)'; c.lineWidth = 1; c.strokeRect(px, py, cs, cs); } }));
+  c.fillStyle = 'rgba(46,125,50,.35)'; for (const [x, y] of st.trail) { c.beginPath(); c.arc(gx + (x + 0.5) * cs, gy + (y + 0.5) * cs, cs * 0.12, 0, TAU); c.fill(); }
+  c.font = EMO(cs * 0.62); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText('🏠', gx + (st.g[0] + 0.5) * cs, gy + (st.g[1] + 0.5) * cs); for (const [x, y] of st.stars) if (!st.got.has(x + ',' + y)) c.fillText('⭐', gx + (x + 0.5) * cs, gy + (y + 0.5) * cs);
+  const T = st.tu, tx = gx + (T.x + 0.5) * cs, ty = gy + (T.y + 0.5) * cs, [dx, dy] = DIRS[T.d]; c.fillStyle = '#43a047'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.arc(tx, ty, cs * 0.3, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#a5d6a7'; c.beginPath(); c.arc(tx + dx * cs * 0.32, ty + dy * cs * 0.32, cs * 0.13, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#2e7d32'; for (const a of [0.8, 2.4, 3.9, 5.5]) { c.beginPath(); c.arc(tx + Math.cos(a) * cs * 0.1, ty + Math.sin(a) * cs * 0.1, cs * 0.06, 0, TAU); c.fill(); }
+  S.btns.forEach(b => { if (b.run) return optBtn(c, b, st.run ? '⏳ Rùa đang đi…' : '▶ Chạy', '#a5d6a7'); const lab = b.rule === 0 ? 'Nếu phía trước là tường thì' : 'Nếu gặp ngôi sao thì', val = b.rule === 0 ? R1[st.r1] : R2[st.r2]; stk(c, b.x, b.y, b.w, b.h, 14, CREAM, 4); c.font = fnt(800, land ? 17 : 15); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(lab, b.x + 12, b.y + b.h / 2, b.w * 0.6); const pw = b.w * 0.34, px = b.x + b.w - pw - 8; stk(c, px, b.y + 8, pw, b.h - 16, 10, '#ffe082', 3); c.fillStyle = INK; c.textAlign = 'center'; c.fillText(val + ' ⟳', px + pw / 2, b.y + b.h / 2, pw - 8); });
+  if (!land) { const hy = S.btns[0].y - 30; stk(c, S.A.x, hy, S.A.w, 24, 10, '#ffffff', 2); c.font = fnt(700, 14); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText('Chạm vào ô vàng để đổi lệnh. Không gặp tường thì rùa đi thẳng.', S.A.x + S.A.w / 2, S.btns[0].y - 9, S.A.w - 12); } }
+
+/* ---- điều phối ---- */
+const SEQI = { mc: () => { }, order: orderInit, pose: poseInit, home: homeInit, finger: fingerInit, mouse: () => { }, slide: slideInit, maze: mazeInit };
+const SEQL = { mc: mcLay, order: orderLay, pose: poseLay, home: homeLay, finger: fingerLay, mouse: mouseLay, slide: slideLay, maze: mazeLay };
+function seqDown(x, y) { const st = seqStep(); if (st.done || S.wt) return; ({ mc: mcDown, order: orderDown, pose: poseDown, finger: fingerDown, mouse: mouseDown, slide: slideDown, maze: mazeDown, home: (st, x, y) => { const k = S.keys.find(k => inR(k, x, y)); if (k) homeTap(st, k.ch); } })[st.t](st, x, y); }
+function seqMove(x, y) { const st = seqStep(); if (st.t === 'mouse') mouseMove(st, x, y); }
+function seqUp(x, y) { const st = seqStep(); if (st.t === 'mouse') mouseUp(st, x, y); }
+function seqKey(k) { const st = seqStep(); if (st.t === 'home' && !S.wt) homeTap(st, k.toLowerCase()); }
+function seqUpdate(dt) { const st = seqStep(); if (st.t === 'mouse') mouseUpdate(st, dt); if (st.t === 'slide') slideUpdate(st, dt); if (st.t === 'maze') mazeUpdate(st, dt); if (S.wt) { S.wt -= dt; if (S.wt <= 0) { S.wt = 0; seqNext(); } } }
+function drawSeq(c, t) { bgRoom(c); const st = seqStep(); promptBox(c, seqPrompt(st));
+  if (st.t === 'mc') { mcDraw(c, st, t); S.btns.forEach(b => { const o = st.opts[b.i]; b.off = st.bad.has(b.i); optBtn(c, b, o.x, st.done && o.ok ? '#a5d6a7' : CREAM); }); }
+  else if (st.t === 'order') { orderDraw(c, st, t); orderBtns(c, st); } else if (st.t === 'pose') poseDraw(c, st, t); else if (st.t === 'home') homeDraw(c, st); else if (st.t === 'finger') { stk(c, S.A.x, S.A.y, S.A.w, S.A.h, 16, '#fff9c4'); fingerDraw(c, st, t); } else if (st.t === 'mouse') mouseDraw(c, st, t); else if (st.t === 'slide') slideDraw(c, st, t); else if (st.t === 'maze') mazeDraw(c, st, t); }
+function seqHint() { const st = seqStep(); if (!st) return false; const tapAt = (x, y, text) => [{ from: () => [x, y], kind: 'tap', text }];
+  if (st.t === 'mc') { const i = st.opts.findIndex(o => o.ok), b = S.btns.find(b => b.i === i); return b ? tapAt(b.x + b.w / 2, b.y + b.h / 2, '💡 ' + st.w) : false; }
+  if (st.t === 'order') { const b = S.btns.find(b => b.i === st.k); return b ? tapAt(b.x + b.w / 2, b.y + b.h / 2, `💡 Bước ${st.k + 1}`) : false; }
+  if (st.t === 'pose') { const k = POSEK.find(k => st.st[k]); if (!k) return false; const G = poseGeo(st), [x, y] = G.P(...G.hot[k]); return tapAt(x, y, '💡 Chỗ này đang sai'); }
+  if (st.t === 'home') { const H0 = HOMEK[st.k]; if (!H0) return false; const k = S.keys.find(k => k.ch === H0[1]); return tapAt(k.x + k.w / 2, k.y + k.h / 2, '💡 ' + H0[2]); }
+  if (st.t === 'finger') { const b = S.btns.find(b => b.i === FM[st.keys[st.qi]]); return b ? tapAt(b.x + b.w / 2, b.y + b.h / 2, '💡 Cùng màu với phím') : false; }
+  if (st.t === 'mouse') { if (st.k === 'right') return tapAt(S.mb.r.x + S.mb.r.w / 2, S.mb.r.y + S.mb.r.h / 2, '💡 Nút bên phải'); const k = { hover: 'star', click: 'trash', dbl: 'folder', drag: 'draft' }[st.k], o = S.ic[k]; return st.k === 'drag' ? [{ from: () => [o.x, o.y], to: () => [S.ic.trash.x, S.ic.trash.y], kind: 'drag', text: '💡 Kéo vào Thùng rác' }] : tapAt(o.x, o.y, st.k === 'dbl' ? '💡 Bấm hai lần thật nhanh' : '💡 Ở đây'); }
+  if (st.t === 'slide') { if (st.sg === 0) return tapAt(S.titleR.x + S.titleR.w / 2, S.titleR.y + S.titleR.h / 2, '💡 Bấm vào ô tiêu đề'); const need = { 2: 'bg', 4: 'img', 6: 'new', 7: 'play' }[st.sg], b = S.btns.find(b => b.tool === need); if (b) return tapAt(b.x + b.w / 2, b.y + b.h / 2, '💡 Nút này'); const ch = S.chips[0]; return ch ? tapAt(ch.x + ch.w / 2, ch.y + ch.h / 2, '💡 Chọn một mục') : false; }
+  if (st.t === 'maze') { const Z = MAZES[st.m]; return `💡 Rùa cần ${Z.d === 1 ? 'rẽ phải' : 'rẽ trái'} mỗi khi gặp tường${Z.n > 1 ? ', và nhặt sao khi gặp ngôi sao' : ''}.`; }
+  return false; }
+
+/* =====================================================================
    KHUNG CHUNG: nạp màn, thắng, HUD, điều khiển
    ===================================================================== */
-const KIND = { shop: [initShop, layoutShop, drawShop], build: [initBuild, layoutBuild, drawBuild], wire: [initWire, layoutWire, drawWire], fix: [initFix, layoutFix, drawFix], type: [initType, layoutType, drawType], paint: [initPaint, layoutPaint, drawPaint], net: [initNet, layoutNet, drawNet], code: [initCode, layoutCode, drawCode], budget: [initBudget, layoutBudget, drawBudget], flow: [initFlow, layoutFlow, drawFlow], file: [initFile, layoutFile, drawFile], room: [() => {}, layoutRoom, drawRoom] };
+const KIND = { shop: [initShop, layoutShop, drawShop], build: [initBuild, layoutBuild, drawBuild], wire: [initWire, layoutWire, drawWire], fix: [initFix, layoutFix, drawFix], type: [initType, layoutType, drawType], paint: [initPaint, layoutPaint, drawPaint], net: [initNet, layoutNet, drawNet], code: [initCode, layoutCode, drawCode], budget: [initBudget, layoutBudget, drawBudget], flow: [initFlow, layoutFlow, drawFlow], file: [initFile, layoutFile, drawFile], seq: [initSeq, layoutSeq, drawSeq], room: [() => {}, layoutRoom, drawRoom] };
 function loadLevel(i) {
   LV = i; lv = LEVELS[i]; miss = 0; won = false; wait = 0; drag = null; parts = []; startT = performance.now(); banner = { text: `Màn ${i + 1}: ${lv.name}`, t: 0 }; KIND[lv.k][0](); layout(); updHud();
   if (lv.tip) toast(lv.tip, 6000);
 }
-function progressText() { const k = lv.k; if (k === 'shop') return `${S.got.size}/${S.need.length}`; if (k === 'build') return `${S.tray.filter(q => q.put).length}/${S.tray.length}`; if (k === 'wire') return `${S.cables.filter(q => q.port).length}/${S.cables.length}`; if (k === 'fix') return `${Math.min(S.qi, 5)}/5`; if (k === 'type') return `${S.wi}/${S.list.length}`; if (k === 'paint') return `${S.ti}/5`; if (k === 'budget') return `nhiệm vụ ${Math.min(S.mi + 1, MIS.length)}/${MIS.length}`; if (k === 'flow') return `${S.ti}/${TASKS.length}`; if (k === 'file') return `${S.files.filter(f => f.in).length + S.qi}/9`; if (k === 'net') return `${S.page === 3 ? 3 : S.page === 2 ? 2 : S.st >= 2 ? 1 : 0}/3`; return `${S.pi}/3`; }
+function progressText() { const k = lv.k; if (k === 'seq') return `${Math.min(S.steps.length, S.si + (seqStep().done ? 1 : 0))}/${S.steps.length}`; if (k === 'shop') return `${S.got.size}/${S.need.length}`; if (k === 'build') return `${S.tray.filter(q => q.put).length}/${S.tray.length}`; if (k === 'wire') return `${S.cables.filter(q => q.port).length}/${S.cables.length}`; if (k === 'fix') return `${Math.min(S.qi, 5)}/5`; if (k === 'type') return `${S.wi}/${S.list.length}`; if (k === 'paint') return `${S.ti}/5`; if (k === 'budget') return `nhiệm vụ ${Math.min(S.mi + 1, MIS.length)}/${MIS.length}`; if (k === 'flow') return `${S.ti}/${TASKS.length}`; if (k === 'file') return `${S.files.filter(f => f.in).length + S.qi}/9`; if (k === 'net') return `${S.page === 3 ? 3 : S.page === 2 ? 2 : S.st >= 2 ? 1 : 0}/3`; return `${S.pi}/3`; }
 function updHud() { if (!lv) return; if (lv.k === 'room') return setHud(`<div class="pill">🏠 Phòng máy của tôi</div><div class="pill">🎁 <b>${giftCount()}/${GIFT.length}</b></div>`); setHud(`<div class="pill">💻 Màn <b>${LV + 1}</b></div><div class="pill">${ZONE(LV)} <b>${progressText()}</b></div><div class="pill">❌ <b>${miss}</b></div>${(lv.k === 'shop' || lv.k === 'budget') && S.wallet != null ? `<div class="pill">👛 <b>${money(S.wallet)}</b></div>` : ''}`); }
 function finish(delay) { if (won) return; won = true; setTimeout(winCard, (delay || 0.5) * 1000); }
 function winCard() {
   const first = !(prog.stars[LV] > 0), secs = Math.round((performance.now() - startT) / 1000), st = kitCap(miss === 0 ? 3 : miss <= 2 ? 2 : 1);
   prog.stars[LV] = Math.max(prog.stars[LV] || 0, st); prog.best[LV] = Math.min(prog.best[LV] || 9999, secs); saveLS('mtcb_prog', prog); if (window.FX) FX.celebrate('stars', 4);
   let tot = 0, cnt = 0; for (const k in prog.stars) { tot += prog.stars[k] * 100 + Math.max(0, 120 - prog.best[k]); cnt++; } const name = prof.name || GAME.player; board.list = board.list.filter(e => e.n !== name); const r = submitScore(tot, `${cnt} màn`);
-  const MSG = { budget: '👛 Tiêu tiền khéo quá!', flow: '🔍 Hiểu máy tính rồi!', file: '📁 Cất đồ gọn gàng!', shop: '🛒 Mua đủ đồ rồi!', build: '🔧 Lắp ráp xong!', wire: '🔌 Máy đã chạy!', fix: '🩺 Bác sĩ máy tính giỏi quá!', type: '⌨️ Gõ phím giỏi quá!', paint: '🎨 Bức tranh thật đẹp!', net: '🌐 Lên mạng an toàn!', code: '🐢 Lập trình viên nhí!' };
+  const MSG = { budget: '👛 Tiêu tiền khéo quá!', flow: '🔍 Hiểu máy tính rồi!', file: '📁 Cất đồ gọn gàng!', shop: '🛒 Mua đủ đồ rồi!', build: '🔧 Lắp ráp xong!', wire: '🔌 Máy đã chạy!', fix: '🩺 Bác sĩ máy tính giỏi quá!', type: '⌨️ Gõ phím giỏi quá!', paint: '🎨 Bức tranh thật đẹp!', net: '🌐 Lên mạng an toàn!', code: '🐢 Lập trình viên nhí!', seq: ({ boot: '⚡ Bật tắt máy đúng cách!', pose: '🪑 Ngồi thật đúng tư thế!', hand: '🖐️ Đặt tay thật chuẩn!', mouse: '🖱️ Dùng chuột thành thạo!', slide: '📽️ Bài trình chiếu thật đẹp!', secret: '🔐 Giữ bí mật rất giỏi!', cond: '🐢 Hiểu lệnh nếu… thì… rồi!' })[lv.set] };
   app = 'over'; kitSfx.win(); showCard(`<h2>${lv.q ? '🤔 Đoán giỏi quá!' : MSG[lv.k]}</h2><p style="font-size:42px;margin:4px 0">${'⭐'.repeat(st)}<span style="opacity:.25">${'⭐'.repeat(3 - st)}</span></p>
     <div class="stats"><span class="stat">${ZONE(LV)}</span><span class="stat">❌ ${miss} lần nhầm</span><span class="stat">⏱ ${secs} giây</span>${lv.k === 'shop' || lv.k === 'budget' ? `<span class="stat">💵 Đã trả ${money(S.paid)}</span><span class="stat">👛 Còn ${money(S.wallet)}</span>` : ''}</div>${first ? `<p class="sub">🎁 Quà mới cho phòng máy: <b>${GIFT[LV][0]} ${GIFT[LV][1]}</b></p>` : ''}${r.html}
     <div class="row">${LV + 1 < LEVELS.length ? `<button class="btn" data-act="next">▶ Màn tiếp theo</button>` : ''}<button class="btn ghost" data-act="replay">🔁 Chơi lại</button><button class="btn ghost" data-act="room">🏠 Phòng máy</button><button class="btn ghost" data-act="menu">☰ Chọn màn</button></div>`);
@@ -1274,6 +1520,7 @@ function down(x, y) {
   if (lv.k === 'flow') return flowTap(x, y);
   if (lv.k === 'file') return fileDown(x, y);
   if (lv.k === 'room') return roomTap(x, y);
+  if (lv.k === 'seq') return seqDown(x, y);
   if (lv.k === 'build') { const it = S.tray.filter(q => !q.put).find(q => Math.abs(q.x - x) < q.s / 2 && Math.abs(q.y - y) < q.s / 2); if (it) drag = { it, dx: x - it.x, dy: y - it.y }; return; }
   if (lv.k === 'wire') { if (inR(S.pw, x, y) && !S.pw.off) { S.on = true; S.boot = 0; sfx.boot(); finish(2.6); return; } const cb = S.cables.filter(q => !q.port).find(q => Math.hypot(q.x - x, q.y - y) < 34); if (cb) drag = { cb }; else { const p = S.cables.find(q => q.port && Math.hypot(q.x - x, q.y - y) < 26); if (p && !S.on) { S.ports.find(o => o.k === p.port).has = null; p.port = null; drag = { cb: p }; updHud(); } } return; }
   if (lv.k === 'fix') { if (S.done) return; const b = S.btns.find(b => inR(b, x, y)); if (b) fixPick(b.i); return; }
@@ -1283,10 +1530,12 @@ function down(x, y) {
   if (lv.k === 'code') return codeTap(x, y);
 }
 function move(x, y) {
+  if (lv && lv.k === 'seq') return seqMove(x, y);
   if (!drag) { if (lv && lv.k === 'paint' && S.cur && ptr.down) { const C = S.cv; S.cur.pts.push([clamp((x - C.x) / C.w, 0, 1), clamp((y - C.y) / C.h, 0, 1)]); } return; }
   if (drag.it) { drag.it.x = x - drag.dx; drag.it.y = y - drag.dy; } if (drag.cb) { drag.cb.x = x; drag.cb.y = y; } if (drag.fl) { drag.fl.x = x - drag.dx; drag.fl.y = y - drag.dy; }
 }
 function up(x, y) {
+  if (lv && lv.k === 'seq') return seqUp(x, y);
   if (lv && lv.k === 'paint') S.cur = null; if (!drag) return; const d = drag; drag = null;
   if (d.it) { const moved = downAt && Math.hypot((x ?? d.it.x) - downAt.x, (y ?? d.it.y) - downAt.y) > 8; if (!moved) { toast(`🔎 ${PART[d.it.id][0]}: ${PART[d.it.id][1]}`, 4200); d.it.x = d.it.hx; d.it.y = d.it.hy; return; } if (!buildDrop(d.it, d.it.x, d.it.y)) { d.it.x = d.it.hx; d.it.y = d.it.hy; } }
   if (d.fl) { if (!fileDrop(d.fl, d.fl.x, d.fl.y)) { d.fl.x = d.fl.hx; d.fl.y = d.fl.hy; } }
@@ -1308,6 +1557,7 @@ const GAME = {
   hint() {
     if (!lv) return false; const k = lv.k;
     if (k === 'room') return '🎁 Thắng thêm màn để có thêm quà trang trí phòng.';
+    if (k === 'seq') return seqHint();
     if (k === 'shop' && S.quiz) { const Q = S.quiz, b = S.qb && S.qb[Q.opts.indexOf(Q.have - Q.pay)]; return b ? [{ from: () => [b.x + b.w / 2, b.y + b.h / 2], kind: 'tap', text: `💡 ${money(Q.have)} bớt ${money(Q.pay)}` }] : false; }
     if (k === 'budget') { const Mi = MIS[S.mi] || MIS[0], nk = Object.keys(Mi.need); return budSum() > S.start ? '💡 Đang thiếu tiền. Đổi bàn phím, màn hình hoặc ổ cứng sang loại rẻ hơn.' : nk.length ? '💡 Nhiệm vụ này cần: ' + nk.map(id => gName(GRP.find(g => g.id === id)) + ' ' + '★'.repeat(Mi.need[id])).join(', ') + '. Các món khác chọn loại rẻ để đủ tiền.' : '💡 Máy học bài không cần món đắt. Chọn loại 1 sao là vừa đủ.'; }
     if (k === 'flow') { const T = TASKS[S.ti]; if (!T || S.step >= T.p.length) return false; const n = flowNode(T.p[S.step]); return [{ from: () => [n.x, n.y], kind: 'tap', text: `💡 ${WHY[n.id]}` }]; }
@@ -1325,18 +1575,18 @@ const GAME = {
   menu() { let c0 = 0; while (c0 < LEVELS.length - 1 && prog.stars[c0]) c0++; GAME.sel = c0;
     showCard(`<h1>💻 TỰ LẮP MÁY TÍNH</h1><p class="sub">Đi cửa hàng mua bộ phận, về lắp ráp, cắm dây, bật máy rồi dùng thử</p>
       <div class="lv">${LEVELS.map((L, i) => `<div class="${unlocked(i) ? '' : 'lock'} ${i === c0 ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${L.name}">${unlocked(i) ? i + 1 : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>
-      <ul class="how"><li>🛒 Màn 1–3: đi cửa hàng, mua đúng món, tự tính tiền còn lại trong ví. 👛 Màn 4–5: tự chọn linh kiện vừa đủ tiền trong ví cho từng nhiệm vụ.</li><li>🔧 Màn 6–8: lắp ráp. 🔌 Màn 9–10: cắm dây rồi bật máy. 🔍 Màn 11: xem tin tức chạy bên trong máy.</li><li>🩺 Màn 12–13: sửa máy hỏng, đoán thiếu bộ phận. ⌨️ Màn 14–16: tập gõ, đua với ốc sên. 🎨 Màn 17: vẽ tranh. 📁 Màn 18: cất đồ vào thư mục. 🌐 Màn 19: lên mạng an toàn. 🐢 Màn 20–23: ra lệnh cho rùa, vẽ chữ, tìm lệnh sai.</li><li>🎁 Thắng mỗi màn được một món quà trang trí phòng máy của bạn.</li></ul><div class="row"><button class="btn ghost" data-act="room">🏠 Phòng máy của tôi (${giftCount()}/${GIFT.length} quà)</button></div>${menuButtons()}`); },
+      <ul class="how"><li>🛒 Màn 1–3: đi cửa hàng, mua đúng món, tự tính tiền còn lại trong ví. 👛 Màn 4–5: tự chọn linh kiện vừa đủ tiền trong ví cho từng nhiệm vụ.</li><li>🔧 Màn 6–8: lắp ráp. 🔌 Màn 9–10: cắm dây rồi bật máy. ⚡ Màn 11: bật và tắt máy đúng cách. 🪑 Màn 12: ngồi đúng tư thế. 🔍 Màn 13: xem tin tức chạy bên trong máy.</li><li>🩺 Màn 14–15: sửa máy hỏng, đoán thiếu bộ phận. 🖐️ Màn 16: đặt tay trên bàn phím. 🖱️ Màn 17: dùng chuột. ⌨️ Màn 18–20: tập gõ, đua với ốc sên.</li><li>🎨 Màn 21: vẽ tranh. 📁 Màn 22: cất đồ vào thư mục. 📽️ Màn 23: làm bài trình chiếu. 🌐 Màn 24: lên mạng an toàn. 🔐 Màn 25: giữ bí mật thông tin riêng. 🐢 Màn 26–30: ra lệnh cho rùa, vẽ chữ, tìm lệnh sai, lệnh nếu… thì….</li><li>🎁 Thắng mỗi màn được một món quà trang trí phòng máy của bạn.</li></ul><div class="row"><button class="btn ghost" data-act="room">🏠 Phòng máy của tôi (${giftCount()}/${GIFT.length} quà)</button></div>${menuButtons()}`); },
   action(act, el) { if (act === 'room') return openRoom(); if (act === 'replay' && LV < 0) return showMenu(); if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
     if (act === 'next') { app = 'play'; hideCard(); return loadLevel(LV + 1); } if (act === 'replay') { app = 'play'; hideCard(); return loadLevel(LV); } },
   pauseExtra() { return '<button class="btn ghost" data-act="replay">↺ Chơi lại màn</button>'; },
   start() { loadLevel(GAME.sel || 0); }, resize() { layout(); }, down, move, up,
-  key(k) { if (lv && lv.k === 'type' && (k.length === 1)) typeKey(k); },
+  key(k) { if (lv && lv.k === 'type' && (k.length === 1)) typeKey(k); if (lv && lv.k === 'seq' && k.length === 1 && app === 'play' && !won) seqKey(k); },
   update(dt) {
     if (!lv) return; if (banner) { banner.t += dt; if (banner.t > 2.4) banner = null; }
     for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; p.life -= dt; } parts = parts.filter(p => p.life > 0);
     if (lv.k === 'type' && S.flash) { S.flash.t -= dt; if (S.flash.t <= 0) S.flash = null; }
     if (lv.k === 'wire' && S.on) S.boot += dt;
-    if (lv.k === 'budget') budUpdate(dt);
+    if (lv.k === 'budget') budUpdate(dt); if (lv.k === 'seq' && !won) seqUpdate(dt);
     if (lv.k === 'flow') flowUpdate(dt); if (lv.k === 'type' && lv.race && S.go && !won && S.rv < S.tot) { S.rv = Math.min(S.tot, S.rv + dt / 1.8); if (S.rv >= S.tot && S.wi < S.list.length) toast('🐌 Ốc sên về đích rồi! Bạn cứ gõ tiếp cho xong nhé.', 3000); } if (lv.k === 'code' && S.run) { S.run.t += dt; if (S.run.t > 0.38) { S.run.t = 0; codeStep(); } }
     if (wait) { wait -= dt; if (wait <= 0) { wait = 0; if (lv.k === 'fix') fixNext(); else if (lv.k === 'code') { codeTarget(); } else if (lv.k === 'flow') flowNext(); } }
   },
