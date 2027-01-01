@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="23dadb51a8df">
+<meta name="build" content="68cbed579b8b">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#4fc3f7">
 <title>Tự Lắp Máy Tính – Mua, Lắp Ráp, Sửa và Dùng Máy Tính</title>
@@ -218,12 +218,16 @@
     'nha-khoa-hoc-nhi': ['#c6efe2', '🔬', '', 50, 66, 54, '🧪', 'tilt', 90, 72, 34],
     'pho-den-ghi-nho': ['#ffd2a1', '🏮', 'blink', 38, 58, 42, '🏮', 'swing', 80, 66, 48],
     'que-diem': ['#ffe3b0', '🔥', 'pulse', 78, 44, 34, '🧮', '', 50, 80, 42],
+    'che-tao-robot': ['#33475f', '🤖', 'hop', 54, 72, 54, '🔧', 'blink', 94, 38, 28],
     'robot-lap-trinh': ['#cfe0ea', '🤖', 'hop', 54, 72, 54, '⚡', 'blink', 94, 38, 28],
     'rubik-cua-be': ['#ffe0b0', '🧩', 'spin', 60, 62, 54, '✨', 'blink', 92, 34, 26],
     'tham-tu-vuon-thu': ['#d8ecb4', '🦁', '', 50, 74, 50, '🔎', 'drive', 74, 44, 38],
     'thanh-pho-nho': ['#bfe6ff', '🏙️', '', 60, 66, 60, '🚕', 'drive', 60, 96, 24],
     'theu-mot-net': ['#ffd0d8', '🧵', 'tilt', 48, 72, 46, '🪡', 'chop', 84, 46, 38],
     'tho-moc-nhi': ['#f0d0a0', '🪵', '', 56, 82, 46, '🪚', 'drive', 60, 50, 42],
+    'co-ganh': ['#f3cf9a', '♟️', 'hop', 50, 68, 54, '🏮', 'swing', 90, 40, 30],
+    'do-qua-song': ['#aee0ea', '🛶', 'tilt', 60, 82, 54, '🐐', 'hop', 60, 42, 34],
+    'day-thoc-vao-kho': ['#d9ecae', '🧑‍🌾', 'drive', 42, 66, 46, '🌾', 'tilt', 84, 72, 40],
     'tranh-bo-ruong': ['#d4ecaa', '🌾', 'tilt', 48, 68, 54, '🐲', 'hop', 86, 76, 38],
     'tuan-tra-an-toan': ['#ffe39c', '🦺', '', 52, 72, 52, '🔦', 'swing', 90, 50, 34],
     'vuon-rau': ['#cfeeb0', '🥕', 'hop', 44, 72, 44, '🥬', 'tilt', 82, 74, 42],
@@ -819,7 +823,7 @@ function boot() { if (!document.fullscreenEnabled) document.body.classList.add('
    ===================================================================== */
 const INK = '#26213a', CREAM = '#fffdf6';
 const PART = {
-  cpu: ['Bộ xử lý', 'Bộ não của máy. Nó tính toán và ra lệnh cho mọi bộ phận.'],
+  cpu: ['Bộ xử lý', 'Bộ não của máy, tính toán và ra lệnh cho mọi bộ phận.'],
   ram: ['Bộ nhớ tạm', 'Nhớ việc máy đang làm. Tắt máy là quên hết.'],
   ssd: ['Ổ cứng', 'Cất ảnh, bài hát, trò chơi. Tắt máy vẫn còn nguyên.'],
   main: ['Tấm mạch chính', 'Nối mọi bộ phận với nhau, như con đường nối các ngôi nhà.'],
@@ -849,7 +853,7 @@ const RID3 = { cpu: 'Tính nhanh hơn cả máy tính bỏ túi', ram: 'Càng nh
 const CHAP = [['🛒', 'Cửa hàng'], ['🔧', 'Lắp ráp'], ['🔌', 'Cắm dây'], ['📋', 'Đơn khách'], ['🩺', 'Sửa máy'], ['💻', 'Xách tay'], ['⌨️', 'Dùng máy'], ['🌐', 'Mạng'], ['🐢', 'Lập trình']];
 // ch: chương · o: số thứ tự ở bản 30 màn (để chuyển sao cũ) · g: món quà
 const LEVELS = [
-  { ch: 0, o: 0, k: 'shop', name: 'Cửa hàng: đồ bên ngoài', mode: 1, need: ['monitor', 'keyboard', 'mouse', 'case'], shelf: ['monitor', 'printer', 'keyboard', 'speaker', 'mouse', 'case'], tip: '🛒 Chạm vào từng món để xem nó làm gì, rồi mua đúng các món trong giấy.' },
+  { ch: 0, o: 0, k: 'shop', name: 'Cửa hàng: đồ bên ngoài', mode: 1, need: ['monitor', 'keyboard', 'mouse', 'case'], shelf: ['monitor', 'printer', 'keyboard', 'speaker', 'mouse', 'case'], tip: '🛒 Chạm vào từng món để xem món đó làm gì, rồi mua đúng các món trong giấy.' },
   { ch: 0, o: 1, k: 'shop', name: 'Cửa hàng: đồ bên trong', mode: 2, need: ['cpu', 'ram', 'ssd', 'main', 'psu'], shelf: ['gpu', 'cpu', 'webcam', 'ram', 'ssd', 'fan', 'main', 'psu'], tip: '🛒 Đọc lời đố trong giấy, tìm đúng bộ phận bên trong máy rồi mua.' },
   { ch: 0, o: 2, k: 'shop', name: 'Cửa hàng: đố vui', mode: 3, need: ['cpu', 'ram', 'ssd', 'monitor', 'keyboard', 'mouse', 'fan', 'router'], shelf: ['speaker', 'cpu', 'headset', 'ram', 'ssd', 'printer', 'monitor', 'keyboard', 'webcam', 'mouse', 'fan', 'router'], tip: '🛒 Đọc lời đố rồi mua đúng món. Mua xong tính tiền còn lại trong ví.' },
   { ch: 0, o: 3, k: 'budget', name: 'Tự chọn linh kiện', tip: '👛 Mỗi nhóm chọn một món. Món nhiều sao thì tốt hơn nhưng đắt hơn.' },
@@ -1210,7 +1214,7 @@ function drawShop(c, t) {
       c.globalAlpha = got ? 0.6 : 1; const h = para(c, got ? PART[id][0] : riddle(id), x0 + 53, y0 + 1, colW - 60, fs, INK, 1.18); c.globalAlpha = 1; rowH = Math.max(rowH, h, 24); if (!two || i % 2 || i === S.need.length - 1) { yy += rowH + (S.tight ? 4 : 9); rowH = 0; } });
     if (land && !S.tight) { c.fillStyle = INK; c.font = fnt(800, 15); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(`👛 Ví còn: ${money(S.wallet)}`, L.x + 14, L.y + L.h - 34, L.w - 24); c.fillStyle = '#c62828'; c.fillText(`💵 Đã trả: ${money(S.paid)}`, L.x + 14, L.y + L.h - 12, L.w - 24); } }
   if (!showInfo) return; stk(c, I.x, I.y, I.w, I.h, 14, '#ffffff'); if (S.quiz) return drawQuiz(c, I);
-  if (!S.sel) { fitText(c, '👆 Chạm vào một món trên kệ để xem nó làm gì', I.x + I.w / 2, I.y + I.h / 2, I.w - 24, I.h - 16, 17); return; }
+  if (!S.sel) { fitText(c, '👆 Chạm vào một món trên kệ để xem món đó làm gì', I.x + I.w / 2, I.y + I.h / 2, I.w - 24, I.h - 16, 17); return; }
   const id = S.sel, wide = land && !S.tight, sz = Math.min(I.h - 24, wide ? 100 : 72), py = wide ? I.y + I.h / 2 : I.y + 8 + sz / 2; drawPart(c, id, I.x + 10 + sz / 2, py, sz, t);
   let tx = I.x + 20 + sz; if (wide) { const er = sz * 0.3, ex = tx + er + 8, ey = py - 10; dot(c, ex, ey, er, '#fff7dd', 'rgba(38,33,58,.5)', 2); emo(c, LIKE[id][0], ex, ey + 2, er * 1.15); c.fillStyle = INK; c.font = fnt(700, 13); c.textBaseline = 'top'; c.textAlign = 'center'; c.fillText(LIKE[id][1], ex, ey + er + 4, sz); tx = ex + er + 26; }
   const tw = wide ? S.buy.x - tx - 12 : land ? I.x + I.w - tx - 10 : S.buy.x - tx - 6; c.fillStyle = INK; c.font = fnt(800, wide ? 20 : 17); c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(PART[id][0], tx, I.y + 9, tw); c.fillStyle = '#c62828'; c.font = fnt(800, 15); c.fillText('💵 ' + money(PRICE[id]), tx, I.y + (wide ? 34 : 32), tw);
@@ -1243,9 +1247,9 @@ const MIS_ALL = [[
 ]];
 const PSUBAD = 'Bộ vẽ hình mạnh cần hộp nguồn cũng mạnh như thế, nếu không máy tắt ngang.';
 const ORD = [
-  { ic: '👦', who: 'Bạn An', n: 'Máy học bài', w: 150000, say: 'Tớ cần máy để học bài và gọi video cho cô giáo. Mắt tớ hơi cận nên màn hình đừng nhỏ quá nhé!', need: { monitor: 2 }, act: '📖', bad: { monitor: 'Màn hình nhỏ thế này tớ phải dí mắt vào mới đọc được.' }, ok: 'Đúng ý tớ rồi, cảm ơn bạn nhé!' },
-  { ic: '👩‍🎨', who: 'Cô Mai', n: 'Máy vẽ tranh', w: 230000, say: 'Cô vẽ tranh khổ thật to: màn hình phải to nhất. Hình vẽ ra đừng chậm, mở mấy bức một lúc không bị đứng, và đủ chỗ cất nhiều tranh.', need: { monitor: 3, gpu: 2, ram: 2, ssd: 2 }, act: '🖌️', bad: { monitor: 'Cô cần màn hình to nhất cơ.', gpu: 'Nét vẽ hiện ra chậm quá.', ram: 'Mở hai bức tranh là máy đứng.', ssd: 'Cất được vài bức là đầy mất.' }, ok: 'Nét vẽ hiện ra ngay, cô rất thích!' },
-  { ic: '🧑‍🚀', who: 'Anh Tùng', n: 'Máy chơi trò chơi', w: 300000, say: 'Anh chơi đua xe: hình phải thật mượt, máy tính toán thật nhanh, màn hình vừa là được. Nhớ chọn hộp nguồn đủ khoẻ cho bộ vẽ hình!', need: { cpu: 3, gpu: 3, ram: 2, monitor: 2 }, act: '🏎️', bad: { cpu: 'Xe chạy giật vì máy tính không kịp.', gpu: 'Hình đua xe bị giật.', ram: 'Đang chơi thì máy đứng.', monitor: 'Màn hình nhỏ quá, không thấy đường đua.' }, ok: 'Mượt tuyệt vời! Cảm ơn thợ máy nhé!' }
+  { ic: '👦', who: 'Bạn học sinh', n: 'Máy học bài', w: 150000, say: 'Tớ cần máy để học bài và gọi video cho cô giáo. Mắt tớ hơi cận nên màn hình đừng nhỏ quá nhé!', need: { monitor: 2 }, act: '📖', bad: { monitor: 'Màn hình nhỏ thế này tớ phải dí mắt vào mới đọc được.' }, ok: 'Đúng ý tớ rồi, cảm ơn bạn nhé!' },
+  { ic: '👩‍🎨', who: 'Cô hoạ sĩ', n: 'Máy vẽ tranh', w: 230000, say: 'Cô vẽ tranh khổ thật to: màn hình phải to nhất. Hình vẽ ra đừng chậm, mở mấy bức một lúc không bị đứng, và đủ chỗ cất nhiều tranh.', need: { monitor: 3, gpu: 2, ram: 2, ssd: 2 }, act: '🖌️', bad: { monitor: 'Cô cần màn hình to nhất cơ.', gpu: 'Nét vẽ hiện ra chậm quá.', ram: 'Mở hai bức tranh là máy đứng.', ssd: 'Cất được vài bức là đầy mất.' }, ok: 'Nét vẽ hiện ra ngay, cô rất thích!' },
+  { ic: '🧑‍🚀', who: 'Anh game thủ', n: 'Máy chơi trò chơi', w: 300000, say: 'Anh chơi đua xe: hình phải thật mượt, máy tính toán thật nhanh, màn hình vừa là được. Nhớ chọn hộp nguồn đủ khoẻ cho bộ vẽ hình!', need: { cpu: 3, gpu: 3, ram: 2, monitor: 2 }, act: '🏎️', bad: { cpu: 'Xe chạy giật vì máy tính không kịp.', gpu: 'Hình đua xe bị giật.', ram: 'Đang chơi thì máy đứng.', monitor: 'Màn hình nhỏ quá, không thấy đường đua.' }, ok: 'Mượt tuyệt vời! Cảm ơn thợ máy nhé!' }
 ];
 const isOrder = () => lv.k === 'order';
 const curMis = () => isOrder() ? ORD[lv.oi] : MIS_ALL[lv.set || 0][Math.min(S.mi, MIS_ALL[lv.set || 0].length - 1)];
@@ -1323,7 +1327,7 @@ const SIGN = {
   hot: { s: ['🔥 Máy nóng, quạt kêu to', '😴 Đang chạy thì tự tắt'], c: 'Bụi bám kín quạt nên gió không thổi được.' },
   ok: { s: ['🌀 Quạt quay đều', '💡 Đèn sáng', '🖥️ Vào được màn hình chính'], c: '' } };
 const LEDI = { cpu: 0, ram: 1, gpu: 2, ssd: 3 };
-const SAYF = { w24: ['👴', 'Bác Ba', 'Bấm nút mà máy im lìm, đèn không sáng.'], wfp: ['👩', 'Cô Hoa', 'Tấm mạch có đèn xanh mà bấm nút máy không chạy.'], w8: ['👨', 'Chú Nam', 'Quạt quay nhưng màn hình đen sì.'], ram: ['👧', 'Bạn Lan', 'Máy cứ kêu bíp bíp bíp, không lên hình.'], badram: ['👵', 'Bà Tư', 'Máy kêu bíp hoài, bà ấn lại rồi vẫn kêu.'], wgpu: ['👦', 'Bạn Minh', 'Máy kêu một tiếng dài, hai tiếng ngắn.'], wfan: ['👨‍🍳', 'Chú bếp', 'Mở được một lúc thì máy nóng rồi tắt.'], dust: ['🧔', 'Bác Tâm', 'Quạt kêu rất to, máy nóng ran.'], ssd: ['👩‍🏫', 'Cô giáo', 'Máy báo không tìm thấy ổ cứng.'] };
+const SAYF = { w24: ['👴', 'Ông hàng xóm', 'Bấm nút mà máy im lìm, đèn không sáng.'], wfp: ['👩', 'Cô bán hoa', 'Tấm mạch có đèn xanh mà bấm nút máy không chạy.'], w8: ['👨', 'Chú thợ mộc', 'Quạt quay nhưng màn hình đen sì.'], ram: ['👧', 'Bạn cùng lớp', 'Máy cứ kêu bíp bíp bíp, không lên hình.'], badram: ['👵', 'Bà hàng xóm', 'Máy kêu bíp hoài, bà ấn lại rồi vẫn kêu.'], wgpu: ['👦', 'Bạn mê cờ vua', 'Máy kêu một tiếng dài, hai tiếng ngắn.'], wfan: ['👨‍🍳', 'Chú bếp', 'Mở được một lúc thì máy nóng rồi tắt.'], dust: ['🧔', 'Bác bảo vệ', 'Quạt kêu rất to, máy nóng ran.'], ssd: ['👩‍🏫', 'Cô giáo', 'Máy báo không tìm thấy ổ cứng.'] };
 
 const isRep = () => lv.k === 'repair';
 function initBuild() { S = { tray: [], plugs: {}, shown: {}, pows: 0 }; if (isRep()) { S.ci = 0; repCase(); } else setMachine({ parts: lv.parts, ops: lv.ops, faults: [] }); }
@@ -1399,7 +1403,7 @@ function buildDrop(it, x, y) { const m = S.m, G = S.g, M = S.main, id = it.id, n
   if (id === 'gpu') { if (!onGpu) return no(); m.gpu = 1; if (noOp('latch')) m.gl = 1; if (noOp('scr')) m.gs = [1]; return ok1(m.gl ? 'Bộ vẽ hình: ' + PART.gpu[1] : 'Đúng khe rồi! Ấn xuống cho chốt kêu tách.'); }
   if (id === 'brush') { if (!onCpu) return no(); if (!m.dust) return soft('Quạt này sạch rồi, không phải do bụi.'); m.dust = 0; sfx.brush(); kitGood(); for (let i = 0; i < 2; i++) burst(G.cx, G.cy, '#b8ab98'); toast('✅ Sạch bụi rồi, gió thổi mạnh trở lại!', 3200); updHud(); return false; }
   return false; }
-function plugDrop(p) { const x = p.x, y = p.y, G = S.g, m = S.m, d = id => Math.hypot(G.port[id][0] - x, G.port[id][1] - y), rr = Math.max(34, G.k * 40); if (p.id === 'wgpu' && !m.gpu && d('wgpu') < rr) return soft('Lắp bộ vẽ hình trước rồi mới cắm dây điện cho nó.');
+function plugDrop(p) { const x = p.x, y = p.y, G = S.g, m = S.m, d = id => Math.hypot(G.port[id][0] - x, G.port[id][1] - y), rr = Math.max(34, G.k * 40); if (p.id === 'wgpu' && !m.gpu && d('wgpu') < rr) return soft('Lắp bộ vẽ hình trước rồi mới cắm dây điện cho bộ đó.');
   if (d(p.id) < rr + (p.id === 'w24' ? 14 : 0)) { m[p.id] = 1; sfx.clack(x); kitGood(); toast(`✅ Tách! ${WIRES[p.id][0]} đã cắm chắc.`, 2400); bProg(); return true; } const o = Object.keys(WIRES).filter(id => id !== p.id && !m[id]).sort((a, b) => d(a) - d(b))[0]; if (o && d(o) < rr * .8) bad(`Ổ này dành cho ${WIRES[o][0].toLowerCase()}. Số chân không khớp nên không vừa.`); return false; }
 function bAct(T) { const m = S.m; if (T.k === 'lever') { if (m.cpu && m.lev && m.rot) return bad('Tam giác vàng chưa trùng góc. Gạt chốt bây giờ sẽ làm gãy chân, xoay lại đã nhé.'); m.lev = m.lev ? 0 : 1; if (m.cpu) m.lock = m.lev ? 0 : 1; sfx.lever(); if (m.lock) { kitGood(); toast('✅ Tách! Bộ xử lý đã được giữ chặt.', 2400); } bProg(); }
   else if (T.k === 'rot') { m.rot = (m.rot + 1) % 4; if (!m.rot) { sfx.clack(); kitGood(); toast('✅ Đúng chiều! Bộ xử lý tự rơi vào ổ. Gạt cần xuống nhé.', 3000); } else sfx.tick(); }
@@ -1646,7 +1650,7 @@ function spotBest(HS) { let b = null, bs = -1; for (let x = .6; x < 9.5; x += .2
 function homeDown(x, y) { if (S.wt || S.run) return; if (S.j === 'cable') { const n = S.cabs.map(q => [Math.hypot(q.x - x, q.y - y), q]).filter(q => q[0] < (q[1].port ? 22 : 36)).sort((a, b) => a[0] - b[0])[0]; if (!n) return; const cb = n[1]; if (cb.port) { S.ports.find(o => o.k === cb.port).has = null; cb.port = null; updHud(); } sfx.tick(); drag = { cb }; return; }
   if (S.j === 'spot') { if (inR(S.okb, x, y)) return spotPick(); if (Math.hypot(S.rt.x - x, S.rt.y - y) < Math.max(38, S.k * .7)) { sfx.tick(); drag = { rt: S.rt }; } return; }
   const n = (S.hot || []).map(h => [Math.hypot(h.p[0] - x, h.p[1] - y), h]).sort((a, b) => a[0] - b[0])[0]; if (!n || n[0] > Math.max(40, S.s * .42) || S.bad.has(n[1].id)) return; const E = HERR[S.rs[S.ri]], id = n[1].id; if (id === E.at) { S.fixd = 1; S.wt = 4; sfx.plug(); setTimeout(() => sfx.good(), 250); kitGood(); burst(...n[1].p); toast('✅ ' + E.a, 4300); if (window.FX) FX.progress(S.ri + 1); updHud(); return; }
-  S.bad.add(id); bad(E.off.length === 1 ? 'Các máy khác vẫn vào mạng được, vậy phần chung đều tốt. Chỉ xem máy đang bị mất mạng.' : ['pc', 'tv', 'phone', 'tablet', 'c_pc', 'c_tv'].includes(id) ? 'Mọi máy cùng mất mạng một lúc, vậy lỗi ở phần dùng chung. Nhìn đèn trên hai hộp nhé.' : { rpow: 'Hộp phát không có đèn nào sáng cả. Nó thiếu thứ gì?', wan: 'Hộp nhận đèn xanh là mạng đã vào nhà. Mạng bị tắc ở đoạn nào sau đó?', los: 'Đèn mạng của hộp nhận cũng đỏ, vậy mạng còn chưa vào tới nhà.' }[S.rs[S.ri]]); }
+  S.bad.add(id); bad(E.off.length === 1 ? 'Các máy khác vẫn vào mạng được, vậy phần chung đều tốt. Chỉ xem máy đang bị mất mạng.' : ['pc', 'tv', 'phone', 'tablet', 'c_pc', 'c_tv'].includes(id) ? 'Mọi máy cùng mất mạng một lúc, vậy lỗi ở phần dùng chung. Nhìn đèn trên hai hộp nhé.' : { rpow: 'Hộp phát không có đèn nào sáng cả. Hộp thiếu thứ gì?', wan: 'Hộp nhận đèn xanh là mạng đã vào nhà. Mạng bị tắc ở đoạn nào sau đó?', los: 'Đèn mạng của hộp nhận cũng đỏ, vậy mạng còn chưa vào tới nhà.' }[S.rs[S.ri]]); }
 function homeUp(d) { if (d.cb) { const cb = d.cb, D = p => Math.hypot(p.x - cb.x, p.y - cb.y), p = S.ports.filter(p => D(p) < Math.max(34, p.r * 1.7)).sort((a, b) => D(a) - D(b))[0]; if (p && !p.has && p.type === cb.type) { p.has = cb; cb.port = p.k; cb.x = p.x; cb.y = p.y; sfx.plug(); kitGood(); burst(p.x, p.y); updHud(); if (window.FX) FX.progress(S.cabs.filter(q => q.port).length); if (S.cabs.every(q => q.port)) { S.run = .01; sfx.boot(); toast('✅ Mạng chạy từ ngoài phố → hộp nhận → hộp phát → từng máy. Điện thoại dùng sóng, không cần dây!', 4500); finish(4.2); } return; }
     if (p && !p.has) bad(p.type === 'wan' ? 'Cổng xanh chỉ dành cho dây từ ngoài vào.' : p.type === 'pow' ? 'Đây là lỗ cắm điện, không phải cổng mạng.' : cb.type === 'wan' ? 'Dây từ ngoài vào phải cắm cổng xanh. Cổng vàng để chia mạng cho máy trong nhà.' : 'Dây điện có đầu tròn, cắm vào lỗ tròn đen.'); cb.x = cb.hx; cb.y = cb.hy; return; }
   if (d.rt) { const [u, v] = hq(d.rt.x, d.rt.y); if (spotFree(S.HS, u, v)) { d.rt.u = u; d.rt.v = v; d.rt.put = 1; sfx.thud(); S.bars = S.HS.dv.map(q => sigBars(S.HS, u, v, q[1], q[2])); } else { sfx.nope(); toast('✋ Chỗ này vướng tường hoặc đồ đạc. Đặt vào chỗ trống trong nhà nhé.', 2600); } const p = hp(d.rt.u, d.rt.v); d.rt.x = p[0]; d.rt.y = p[1]; } }
@@ -1691,7 +1695,7 @@ const MISS = [
   ['Tháo ổ cứng ra thì máy sẽ…', 'ssd', ['📂 Không còn chỗ cất ảnh, trò chơi', '🔥 Nóng ran', '🔇 Không có tiếng'], 'Ổ cứng là tủ cất đồ. Không có ổ cứng, máy không tìm thấy ảnh và trò chơi.'],
   ['Tháo bàn phím ra thì máy sẽ…', 'keyboard', ['⌨️ Không gõ được chữ', '⬛ Màn hình tối đen', '🌐 Không lên mạng được'], 'Bàn phím dùng để gõ chữ. Máy vẫn chạy nhưng không gõ được.'],
   ['Tháo chuột ra thì máy sẽ…', 'mouse', ['🖱️ Không di mũi tên để chọn', '🔇 Không có tiếng', '🔥 Nóng ran'], 'Chuột giúp di mũi tên trên màn hình để chọn và bấm.'],
-  ['Tháo hộp phát mạng ra thì máy sẽ…', 'router', ['🌐 Không lên mạng được', '⌨️ Không gõ được chữ', '🔌 Không bật được'], 'Mạng đến nhà qua hộp phát mạng. Không có nó thì không xem được trang mạng.'],
+  ['Tháo hộp phát mạng ra thì máy sẽ…', 'router', ['🌐 Không lên mạng được', '⌨️ Không gõ được chữ', '🔌 Không bật được'], 'Mạng đến nhà qua hộp phát mạng. Không có hộp phát thì không xem được trang mạng.'],
   ['Tháo màn hình ra thì…', 'monitor', ['👀 Máy vẫn chạy nhưng không thấy hình', '🔇 Không có tiếng', '🔥 Máy nóng ran'], 'Màn hình chỉ để hiện hình. Máy vẫn chạy nhưng mắt không thấy gì.'],
   ['Tháo bộ xử lý ra thì máy sẽ…', 'cpu', ['🧠 Không làm được việc gì cả', '🔇 Chỉ mất tiếng thôi', '🖱️ Chỉ hỏng chuột thôi'], 'Bộ xử lý là bộ não. Không có bộ não thì máy không làm được gì.']
 ];
@@ -1747,7 +1751,7 @@ function paintDown(x, y) {
    7. LÊN MẠNG AN TOÀN
    ===================================================================== */
 const NETS = [['QuanCaPhe', 0, 'Đây là mạng lạ, không có khoá. Mạng lạ có thể không an toàn – chỉ dùng mạng của nhà mình nhé!'], ['NhaMinh', 1, ''], ['HangXom', 0, 'Đây là mạng nhà hàng xóm, không phải của nhà mình. Không dùng khi chưa được cho phép!']];
-const LINKS = [['🎁 BẤM NGAY NHẬN QUÀ MIỄN PHÍ!!!', 0, 'Quảng cáo “quà miễn phí” thường là lừa đảo. Đừng bấm vào nhé!'], ['📚 Sách tranh: Khủng long sống ở đâu?', 1, ''], ['⬇️ Tải trò chơi lạ về máy', 0, 'Không tải tệp lạ về máy – có thể làm hỏng máy. Hỏi bố mẹ trước nhé!']];
+const LINKS = [['🎁 BẤM NGAY NHẬN QUÀ MIỄN PHÍ!!!', 0, 'Quảng cáo “quà miễn phí” thường không có thật. Đừng bấm vào nhé!'], ['📚 Sách tranh: Khủng long sống ở đâu?', 1, ''], ['⬇️ Tải trò chơi lạ về máy', 0, 'Không tải tệp lạ về máy – có thể làm hỏng máy. Hỏi bố mẹ trước nhé!']];
 function initNet() { S = { st: 0, pop: null, pass: '', page: 0, btns: [] }; }
 function netButtons() {
   const M = S.mon, b = []; b.push({ id: 'wifi', x: M.x + M.w - 54, y: M.y + M.h - 40, w: 46, h: 34 }); b.push({ id: 'browser', x: M.x + 16, y: M.y + 44, w: 86, h: 86 });
@@ -1874,7 +1878,7 @@ function fileDrop(f, x, y) { const F = S.folders.find(F => inR(F, x, y)); if (!F
   if (F.i !== f.f) { miss++; sfx.wrong(); toast(`🤔 “${f.n}” không để ở thư mục ${FOLD[F.i][1]}. Thử ngăn khác nhé!`, 3200); updHud(); return false; }
   f.in = true; S.cnt[F.i]++; sfx.snap(); kitGood(); burst(F.x + F.w / 2, F.y + F.h / 2); if (window.FX) FX.progress(S.files.filter(q => q.in).length); updHud(); if (allFiled()) toast('👏 Cất xong rồi! Giờ thử tìm lại đồ nhé.', 3000); return true; }
 function fileAns(i) { const q = S.qs[S.qi]; if (q[2] === i) { S.open = i; sfx.good(); kitGood(); toast(`✅ Đúng! “${q[1]}” nằm trong thư mục ${FOLD[i][1]}.`, 2800); S.qi++; updHud(); if (S.qi >= 3) finish(1.4); }
-  else { miss++; sfx.wrong(); toast(`🤔 Thư mục ${FOLD[i][1]} không có “${q[1]}”. Nó là ảnh, bài hát hay bài học?`, 3400); updHud(); } }
+  else { miss++; sfx.wrong(); toast(`🤔 Thư mục ${FOLD[i][1]} không có “${q[1]}”. Tệp đó là ảnh, bài hát hay bài học?`, 3400); updHud(); } }
 function drawFile(c, t) { const M = S.M; bgRoom(c, M.y + M.h + 30); monitorFrame(c, M); c.fillStyle = '#f1f8e9'; c.fillRect(M.x, M.y, M.w, M.h); c.fillStyle = '#43a047'; c.fillRect(M.x, M.y, M.w, 28); c.fillStyle = '#fff'; c.font = fnt(800, 15); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('📁 Thư mục giống ngăn tủ: mỗi loại đồ một ngăn', M.x + 10, M.y + 14, M.w - 20);
   for (const F of S.folders) { const over = drag && drag.fl && inR(F, drag.fl.x, drag.fl.y), hl = over || S.open === F.i, col = FOLD[F.i][2];
     c.fillStyle = INK; roundRect(c, F.x + 4, F.y + 4, F.w * 0.42, 22, 8); c.fill(); c.fillStyle = col; roundRect(c, F.x + 4, F.y, F.w * 0.42, 22, 8); c.fill(); c.lineWidth = 2.5; c.strokeStyle = INK; c.stroke();
